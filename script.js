@@ -276,7 +276,7 @@ function renderBrand(data) {
       name.textContent = brand.name;
     }
   });
-  document.querySelectorAll('a[href*="facebook.com/ryle.mabitad"]').forEach((link) => {
+  document.querySelectorAll('a[href*="facebook.com"]').forEach((link) => {
     link.href = brand.facebookUrl;
   });
 
