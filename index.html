@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#FAF9F6" />
+    <meta name="description" content="Small-batch Malunggay Ice Cream and homemade Filipino favorites, made fresh in our neighborhood kitchen." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Dahon & Cream | Malunggay Ice Cream" />
+    <meta property="og:description" content="A little green, a lot of joy. Discover our small-batch Malunggay Ice Cream and homemade local favorites." />
+    <meta property="og:image" content="images/malunggay-ice-cream-hero.jpg" />
+    <meta property="og:url" content="https://www.facebook.com/yourpage" />
+    <title>Dahon &amp; Cream | Malunggay Ice Cream &amp; Local Goods</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="navbar wrap" aria-label="Main navigation">
+        <a class="brand" href="#home" aria-label="Dahon and Cream home">
+          <span class="brand-mark" aria-hidden="true">d<span>.</span></span>
+          <span class="brand-name">dahon <i>&amp;</i> cream</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="nav-links">
+          <span></span><span></span>
+        </button>
+        <div class="nav-links" id="nav-links">
+          <a href="#home">Home</a>
+          <a href="#products">Products</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+          <a class="button button-small button-green nav-order" href="https://m.me/yourpage" target="_blank" rel="noreferrer">Order on Facebook <span aria-hidden="true">↗</span></a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero wrap" id="home" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> Small batch, made with love</p>
+          <h1 id="hero-title">A little green.<br /><em>A lot of joy.</em></h1>
+          <p class="hero-lede">Meet your new favorite scoop: creamy, cool Malunggay Ice Cream, made fresh right here in our neighborhood kitchen.</p>
+          <div class="hero-actions">
+            <a class="button button-green" href="#products">View the menu <span aria-hidden="true">↓</span></a>
+            <a class="button button-outline" href="https://m.me/yourpage" target="_blank" rel="noreferrer">Message us <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="hero-note"><span class="note-stars" aria-hidden="true">★★★★★</span><span>Made fresh, shared happily</span></div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-photo-wrap">
+            <img class="hero-photo" src="images/malunggay-ice-cream-hero.jpg" data-fallback="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&amp;fit=crop&amp;w=1400&amp;q=88" alt="A scoop of creamy green Malunggay Ice Cream" />
+            <div class="hero-sticker"><span>our</span><strong>signature<br />scoop</strong><span class="sticker-leaf" aria-hidden="true">✳</span></div>
+            <div class="hero-caption"><span class="caption-line"></span><span>Locally made, joyfully scooped</span></div>
+          </div>
+          <span class="hero-sunburst" aria-hidden="true">✳</span>
+          <span class="hero-doodle" aria-hidden="true">good<br />things<br />grow</span>
+        </div>
+        <a class="scroll-cue" href="#products"><span>Scroll to discover</span><span aria-hidden="true">↓</span></a>
+      </section>
+
+      <section class="products-section" id="products" aria-labelledby="products-title">
+        <div class="wrap products-wrap">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">A little something for everyone</p>
+              <h2 id="products-title">Good things, <em>made here.</em></h2>
+            </div>
+            <p class="section-intro">From our much-loved green scoop to pantry treats made in small batches, there’s always something good on the table.</p>
+          </div>
+          <div class="product-toolbar">
+            <div class="filter-list" role="group" aria-label="Filter products">
+              <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">All <span>6</span></button>
+              <button class="filter-button" type="button" data-filter="ice-cream" aria-pressed="false">Ice Cream <span>3</span></button>
+              <button class="filter-button" type="button" data-filter="other-goods" aria-pressed="false">Other Goods <span>3</span></button>
+            </div>
+            <p class="made-note"><span aria-hidden="true">✳</span> Made fresh in small batches</p>
+          </div>
+          <div class="product-grid" id="product-grid">
+            <article class="product-card" data-category="ice-cream" data-name="Malunggay Ice Cream Cup" data-price="₱85" data-description="A just-right single serve of our signature creamy Malunggay Ice Cream. Freshly scooped and ready for a happy little break." data-image="images/malunggay-cup.jpg">
+              <div class="product-image image-green"><span class="product-badge">Fan favorite</span><img src="images/malunggay-cup.jpg" data-fallback="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Malunggay Ice Cream served in a cup" loading="lazy" /></div>
+              <div class="product-info"><div class="product-title-row"><h3>Malunggay Ice Cream Cup</h3><span class="price">₱85</span></div><p>One happy scoop, made for now.</p><button class="quick-view" type="button">Quick view <span aria-hidden="true">↗</span></button></div>
+            </article>
+            <article class="product-card" data-category="ice-cream" data-name="Malunggay Ice Cream Pint" data-price="₱280" data-description="Take home a pint of our signature Malunggay Ice Cream. Creamy, gently herbal, and perfect for sharing (or keeping all to yourself)." data-image="images/malunggay-pint.jpg">
+              <div class="product-image image-sage"><span class="product-badge badge-tan">Take-home treat</span><img src="images/malunggay-pint.jpg" data-fallback="https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="A pint of homemade Malunggay Ice Cream" loading="lazy" /></div>
+              <div class="product-info"><div class="product-title-row"><h3>Malunggay Ice Cream Pint</h3><span class="price">₱280</span></div><p>A little more of your new favorite.</p><button class="quick-view" type="button">Quick view <span aria-hidden="true">↗</span></button></div>
+            </article>
+            <article class="product-card" data-category="ice-cream" data-name="Malunggay Ice Cream Tub" data-price="₱520" data-description="A generous tub of small-batch Malunggay Ice Cream for family nights, celebrations, and second servings." data-image="images/malunggay-tub.jpg">
+              <div class="product-image image-peach"><span class="product-badge badge-dark">Share the joy</span><img src="images/malunggay-tub.jpg" data-fallback="https://images.unsplash.com/photo-1570197788417-0e82375c9371?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="A tub of creamy green Malunggay Ice Cream" loading="lazy" /></div>
+              <div class="product-info"><div class="product-title-row"><h3>Malunggay Ice Cream Tub</h3><span class="price">₱520</span></div><p>Made for the whole happy table.</p><button class="quick-view" type="button">Quick view <span aria-hidden="true">↗</span></button></div>
+            </article>
+            <article class="product-card" data-category="other-goods" data-name="Ube Cheese Pandesal" data-price="₱150 / 6 pcs" data-description="Soft, fluffy homemade pandesal with a mellow ube swirl and a little cheesy surprise at the center. Baked fresh to order." data-image="images/ube-cheese-pandesal.jpg">
+              <div class="product-image image-lilac"><span class="product-badge badge-tan">Baked today</span><img src="images/ube-cheese-pandesal.jpg" data-fallback="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Freshly baked homemade pastries" loading="lazy" /></div>
+              <div class="product-info"><div class="product-title-row"><h3>Ube Cheese Pandesal</h3><span class="price">₱150 <small>/ 6 pcs</small></span></div><p>Soft, cheesy, and baked with love.</p><button class="quick-view" type="button">Quick view <span aria-hidden="true">↗</span></button></div>
+            </article>
+            <article class="product-card" data-category="other-goods" data-name="Coconut Kaya Spread" data-price="₱190 / jar" data-description="A small-batch coconut kaya spread with a silky texture and comforting pandan aroma. Lovely on warm bread, pancakes, or a spoon." data-image="images/coconut-kaya.jpg">
+              <div class="product-image image-yellow"><span class="product-badge badge-dark">Small batch</span><img src="images/coconut-kaya.jpg" data-fallback="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Homemade coconut spread with fresh bread" loading="lazy" /></div>
+              <div class="product-info"><div class="product-title-row"><h3>Coconut Kaya Spread</h3><span class="price">₱190 <small>/ jar</small></span></div><p>A cozy little jar for your breakfast.</p><button class="quick-view" type="button">Quick view <span aria-hidden="true">↗</span></button></div>
+            </article>
+            <article class="product-card" data-category="other-goods" data-name="Calamansi Honey Cooler" data-price="₱110 / bottle" data-description="Bright local calamansi meets a touch of honey in this refreshing, ready-to-chill homemade cooler. Best served over ice." data-image="images/calamansi-cooler.jpg">
+              <div class="product-image image-blue"><span class="product-badge">Chill &amp; sip</span><img src="images/calamansi-cooler.jpg" data-fallback="https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="A refreshing citrus drink served over ice" loading="lazy" /></div>
+              <div class="product-info"><div class="product-title-row"><h3>Calamansi Honey Cooler</h3><span class="price">₱110 <small>/ bottle</small></span></div><p>A bright, zippy sip of sunshine.</p><button class="quick-view" type="button">Quick view <span aria-hidden="true">↗</span></button></div>
+            </article>
+          </div>
+          <p class="menu-footnote">Prices are placeholders. Send us a message for today’s availability.</p>
+        </div>
+      </section>
+
+      <section class="about-section" id="about" aria-labelledby="about-title">
+        <div class="wrap about-wrap">
+          <div class="about-intro">
+            <p class="eyebrow">A neighborhood kind of goodness</p>
+            <h2 id="about-title">Good food has<br />a <em>good story.</em></h2>
+            <p>We’re a small local kitchen with a soft spot for familiar flavors and fresh ideas. Every batch is made with care, good ingredients, and a little extra love.</p>
+            <a class="text-link" href="https://m.me/yourpage" target="_blank" rel="noreferrer">Come say hello <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="highlight-list">
+            <article class="highlight-item"><span class="highlight-number">01</span><span class="highlight-icon icon-sprout" aria-hidden="true">✳</span><div><h3>Fresh ingredients</h3><p>Simple, thoughtful ingredients in every scoop and every batch.</p></div><span class="highlight-arrow" aria-hidden="true">↗</span></article>
+            <article class="highlight-item"><span class="highlight-number">02</span><span class="highlight-icon icon-leaf" aria-hidden="true">❋</span><div><h3>A healthy malunggay twist</h3><p>A beloved leafy green brings a fresh, unexpected note to dessert.</p></div><span class="highlight-arrow" aria-hidden="true">↗</span></article>
+            <article class="highlight-item"><span class="highlight-number">03</span><span class="highlight-icon icon-home" aria-hidden="true">⌂</span><div><h3>Made locally</h3><p>Homemade in our community, shared one delicious bite at a time.</p></div><span class="highlight-arrow" aria-hidden="true">↗</span></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact-band" id="contact" aria-labelledby="contact-title">
+        <div class="wrap contact-wrap">
+          <div><p class="eyebrow">Your next favorite is one message away</p><h2 id="contact-title">Shall we save you<br /><em>a scoop?</em></h2></div>
+          <a class="button button-cream" href="https://m.me/yourpage" target="_blank" rel="noreferrer">Order on Facebook <span aria-hidden="true">↗</span></a>
+          <span class="contact-flower" aria-hidden="true">✳</span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-main">
+        <div class="footer-brand-col"><a class="brand footer-brand" href="#home"><span class="brand-mark" aria-hidden="true">d<span>.</span></span><span class="brand-name">dahon <i>&amp;</i> cream</span></a><p>Homemade goodness, grown from local roots.</p><a class="facebook-link" href="https://www.facebook.com/yourpage" target="_blank" rel="noreferrer">Find us on Facebook <span aria-hidden="true">↗</span></a></div>
+        <div class="footer-column"><h3>Find our kitchen</h3><p>Your neighborhood<br />[City / Barangay], Philippines</p><a href="https://maps.google.com/?q=your+location" target="_blank" rel="noreferrer">Get directions ↗</a></div>
+        <div class="footer-column"><h3>Kitchen hours</h3><p>Tue – Sun <span>10:00 am – 6:00 pm</span><br />Monday <span>Taking a little rest</span></p><small>Message ahead for fresh-batch availability.</small></div>
+        <div class="footer-column"><h3>Say hello</h3><a href="https://m.me/yourpage" target="_blank" rel="noreferrer">Facebook Messenger ↗</a><a href="tel:+639000000000">+63 9XX XXX XXXX</a><small>For orders, questions, or just a hello.</small></div>
+      </div>
+      <div class="wrap footer-bottom"><span>© 2026 Dahon &amp; Cream. Made with care.</span><span>Small batch. Big heart. <b aria-hidden="true">✳</b></span></div>
+    </footer>
+
+    <dialog class="quick-view-dialog" aria-labelledby="dialog-title">
+      <button class="dialog-close" type="button" aria-label="Close product details">×</button>
+      <div class="dialog-image"><img src="" alt="" /></div>
+      <div class="dialog-content"><p class="eyebrow">Made fresh, just for you</p><h2 id="dialog-title"></h2><p class="dialog-description"></p><div class="dialog-bottom"><strong class="dialog-price"></strong><a class="button button-green dialog-order" href="https://m.me/yourpage" target="_blank" rel="noreferrer">Ask about this <span aria-hidden="true">↗</span></a></div></div>
+    </dialog>
+  </body>
+</html>
