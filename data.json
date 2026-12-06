@@ -2,7 +2,7 @@
   "brand": {
     "name": "The Good Leaf Company",
     "logoMark": "g",
-    "logoImage": "",
+    "logoImage": "images/945308960-1161650463454427-1959488065744489665-n-1796570329131.png",
     "tagline": "Sustansya ng Malunggay, Sarap ng Ice Cream!",
     "facebookUrl": "https://www.facebook.com/ryle.mabitad",
     "browserTitle": "The Good Leaf Company | Malunggay Ice Cream",
@@ -32,7 +32,10 @@
     },
     "contactBand": {
       "eyebrow": "Your next favorite is one message away",
-      "titleLines": ["Shall we save you", "a scoop?"],
+      "titleLines": [
+        "Shall we save you",
+        "a scoop?"
+      ],
       "button": "Order on Facebook"
     },
     "footerCopyright": "© 2026 The Good Leaf Company. Made with care.",
@@ -40,7 +43,10 @@
   },
   "hero": {
     "eyebrow": "A student-led food innovation",
-    "titleLines": ["Sustansya ng Malunggay,", "Sarap ng Ice Cream!"],
+    "titleLines": [
+      "Sustansya ng Malunggay,",
+      "Sarap ng Ice Cream!"
+    ],
     "titleEmphasis": "Sarap ng Ice Cream!",
     "description": "Sustansya ng Malunggay, Sarap ng Ice Cream! Bringing nutrition and sweetness together, one scoop at a time.",
     "featuredStoryId": "introduction",
@@ -184,18 +190,22 @@
       "badge": "Affordable",
       "badgeClass": "badge-tan",
       "imageClass": "image-green",
-      "image": "images/malunggay-cup.jpg",
+      "image": "images/945579179-1897904127868202-5224649098470975555-n-1796570581197.png",
       "secondImage": "images/malunggay-ice-cream-poster.jpeg",
       "imageFallback": "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=900&q=85",
       "imageAlt": "A serving of Malunggay Ice Cream",
       "secondImageAlt": "Green promotional poster for Malunggay Ice Cream, 5 oz for 25 pesos",
       "ingredients": "Fresh malunggay, milk, sugar, cream, kremdensada, evaporated milk, natural flavor",
-      "storage": "Keep frozen at -18°C or below"
+      "storage": "Keep frozen at -18°C or below",
+      "id": "malunggay-ice-cream-5-oz"
     }
   ],
   "about": {
     "eyebrow": "A student-led food innovation",
-    "titleLines": ["Nutrition meets", "sweetness."],
+    "titleLines": [
+      "Nutrition meets",
+      "sweetness."
+    ],
     "titlePrefix": "",
     "titleEmphasis": "sweetness.",
     "introduction": "Welcome to The Good Leaf Company, where nutrition meets sweetness! We believe healthy ingredients can also create delicious and enjoyable treats. Our Malunggay Ice Cream combines nutritious malunggay with the creamy, refreshing taste of a favorite dessert. With its delicious flavor, creamy texture, and affordable price, it is a simple yet exciting way to enjoy a different kind of ice cream. Because healthy choices can be delicious too!",
@@ -230,13 +240,42 @@
   "team": {
     "introduction": "The Good Leaf Company believes that teamwork, cooperation, and proper management are important in running a successful business. Our members share responsibilities across production, finance, marketing, sales, budgeting, social media, and logistics. Through collaboration and shared commitment, we work together to provide quality and affordable Malunggay Ice Cream.",
     "members": [
-      { "name": "Ryle Mabitad", "role": "Production Manager", "isLead": true, "photo": "" },
-      { "name": "Emailyn Ruba", "role": "Financial Manager", "photo": "" },
-      { "name": "Michaela Paculanan", "role": "Marketing Manager", "photo": "" },
-      { "name": "Jeah Mae Bellita", "role": "Sales Manager", "photo": "" },
-      { "name": "Jamaica Flores", "role": "Budgeting", "photo": "" },
-      { "name": "Charisse Frias", "role": "Social Media Coordination", "photo": "" },
-      { "name": "Venz Ornopia", "role": "Logistic Manager", "photo": "" }
+      {
+        "name": "Ryle Mabitad",
+        "role": "Production Manager",
+        "isLead": true,
+        "photo": ""
+      },
+      {
+        "name": "Emailyn Ruba",
+        "role": "Financial Manager",
+        "photo": ""
+      },
+      {
+        "name": "Michaela Paculanan",
+        "role": "Marketing Manager",
+        "photo": ""
+      },
+      {
+        "name": "Jeah Mae Bellita",
+        "role": "Sales Manager",
+        "photo": ""
+      },
+      {
+        "name": "Jamaica Flores",
+        "role": "Budgeting",
+        "photo": ""
+      },
+      {
+        "name": "Charisse Frias",
+        "role": "Social Media Coordination",
+        "photo": ""
+      },
+      {
+        "name": "Venz Ornopia",
+        "role": "Logistic Manager",
+        "photo": ""
+      }
     ]
   }
 }
