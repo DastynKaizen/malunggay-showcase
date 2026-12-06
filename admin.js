@@ -20,7 +20,7 @@
   const loadWarning = $("#load-warning");
   const pendingUploads = new Map();
   let data;
-  let activeItems = { updates: null, media: null, goods: null };
+  let activeItems = { updates: 0, media: 0, goods: 0, team: 0 };
   let isSetup = false;
 
   function setStatus(element, message, isError = false) {
@@ -159,14 +159,18 @@
 
   function renderBrandForm() {
     const container = $("#brand-form");
+    const companyContainer = $("#company-values-form");
     container.replaceChildren();
+    companyContainer.replaceChildren();
     const brand = data.brand;
     const hero = data.hero;
+    const about = data.about;
     const fields = [
       makeField("Business name", "brand.name", brand.name),
       makeField("Logo letter", "brand.logoMark", brand.logoMark),
       makeField("Short tagline", "brand.tagline", brand.tagline),
       makeField("Browser page title", "brand.browserTitle", brand.browserTitle, { wide: true }),
+      makeField("Meta description", "brand.description", brand.description, { type: "textarea", wide: true }),
       makeField("Hero eyebrow", "hero.eyebrow", hero.eyebrow, { wide: true }),
       makeField("Hero title lines (one per line)", "hero.titleLines", (hero.titleLines || []).join("\n"), { type: "textarea" }),
       makeField("Highlighted title phrase", "hero.titleEmphasis", hero.titleEmphasis),
@@ -191,6 +195,7 @@
       brand.logoMark = form.get("brand.logoMark").trim();
       brand.tagline = form.get("brand.tagline").trim();
       brand.browserTitle = form.get("brand.browserTitle").trim();
+      brand.description = form.get("brand.description").trim();
       hero.eyebrow = form.get("hero.eyebrow").trim();
       hero.titleLines = form.get("hero.titleLines").split("\n").map((line) => line.trim()).filter(Boolean);
       hero.titleEmphasis = form.get("hero.titleEmphasis").trim();
@@ -201,6 +206,77 @@
       saveDraft();
       renderBrandForm();
     }));
+    const companyFields = [
+      makeField("Introduction", "about.introduction", about.introduction, { type: "textarea", wide: true, rows: 5 }),
+      makeField("About us", "about.story", about.story, { type: "textarea", wide: true, rows: 5 }),
+      makeField("Mission title", "about.missionTitle", about.missionTitle, { wide: true }),
+      makeField("Mission text", "about.missionText", about.missionText, { type: "textarea", wide: true, rows: 4 }),
+      makeField("Vision title", "about.visionTitle", about.visionTitle, { wide: true }),
+      makeField("Vision text", "about.visionText", about.visionText, { type: "textarea", wide: true, rows: 4 }),
+      makeField("Why choose The Good Leaf Company?", "about.whyChoose", about.whyChoose, { type: "textarea", wide: true, rows: 4 }),
+      makeField("Team introduction", "about.teamIntroduction", about.teamIntroduction, { type: "textarea", wide: true, rows: 3 })
+    ];
+    companyContainer.append(makeFormCard("Company information", companyFields, (form) => {
+      ["introduction", "story", "missionTitle", "missionText", "visionTitle", "visionText", "whyChoose", "teamIntroduction"].forEach((key) => {
+        about[key] = form.get(`about.${key}`).trim();
+      });
+      saveDraft();
+      renderBrandForm();
+    }));
+  }
+
+  function renderTeamEditor() {
+    const container = $("#team-editor");
+    const members = data.about.team;
+    container.replaceChildren();
+    const layout = el("div", { className: "editor-layout" });
+    const list = el("div", { className: "item-list", ariaLabel: "Team member list" });
+    members.forEach((member, index) => {
+      const choice = el("button", { className: "item-choice", type: "button", ariaCurrent: String(index === activeItems.team) });
+      choice.append(el("strong", {}, member.name || "(Unnamed member)"));
+      choice.append(el("span", {}, member.role || "No role"));
+      choice.addEventListener("click", () => {
+        activeItems.team = index;
+        renderTeamEditor();
+      });
+      list.append(choice);
+    });
+    if (!members.length) list.append(el("div", { className: "notice" }, "No team members yet. Add the production lead first."));
+
+    const editIndex = activeItems.team == null || !members[activeItems.team] ? null : activeItems.team;
+    const member = editIndex == null ? {} : members[editIndex];
+    const fields = [
+      makeField("Member name", "name", member.name, { required: true }),
+      makeField("Role", "role", member.role, { required: true }),
+      makeImageField("Optional member photo", "photo", member.photo, { alt: member.name })
+    ];
+    const card = makeFormCard(editIndex == null ? "New team member" : `Edit ${member.name}`, fields, (form) => {
+      const name = form.get("name").trim();
+      const role = form.get("role").trim();
+      if (!name || !role) {
+        setStatus(globalStatus, "Enter both a member name and role.", true);
+        return;
+      }
+      const updated = { name, role, photo: form.get("photo").trim(), isLead: editIndex === 0 };
+      if (editIndex == null) {
+        members.push(updated);
+        activeItems.team = members.length - 1;
+      } else {
+        Object.assign(members[editIndex], updated);
+      }
+      members.forEach((entry, index) => { entry.isLead = index === 0; });
+      saveDraft();
+      renderTeamEditor();
+    }, editIndex == null ? null : () => {
+      if (!window.confirm(`Delete “${member.name}” from the organizational chart?`)) return;
+      members.splice(editIndex, 1);
+      members.forEach((entry, index) => { entry.isLead = index === 0; });
+      activeItems.team = members.length ? Math.min(editIndex, members.length - 1) : null;
+      saveDraft();
+      renderTeamEditor();
+    });
+    layout.append(list, card);
+    container.append(layout);
   }
 
   function mountItemEditor(kind, collection, containerSelector, editorTitle, makeFields, transformSave, labelOf) {
@@ -236,7 +312,7 @@
           if (collection === "media" && !data.media.featuredId) data.media.featuredId = updated.id;
         } else {
           const oldId = entry.id;
-          if (!updated.id) throw new Error("An item ID is required.");
+          if (!updated.id) updated.id = oldId || newId(updated.title || updated.name, collection);
           if (entries.some((existing, index) => index !== editIndex && existing.id === updated.id)) throw new Error("That ID is already in use. Choose a unique ID.");
           Object.assign(entry, updated);
           if (collection === "updates" && data.hero.featuredStoryId === oldId) data.hero.featuredStoryId = updated.id;
@@ -449,8 +525,11 @@
       makeField("Product name", "name", product.name, { wide: true, required: true }),
       makeField("Category", "category", product.category || "ice-cream", { type: "select", options: [["ice-cream", "Ice cream"], ["other-goods", "Other goods"]] }),
       makeField("Price", "price", product.price, { required: true }),
+      makeField("Card display price", "priceValue", product.priceValue),
       makeField("Badge (optional)", "badge", product.badge),
       makeField("Description", "description", product.description, { type: "textarea", wide: true }),
+      makeField("Ingredients", "ingredients", product.ingredients, { type: "textarea", wide: true }),
+      makeField("Storage instructions", "storage", product.storage, { wide: true }),
       makeField("Short card excerpt", "excerpt", product.excerpt, { type: "textarea", wide: true }),
       makeField("Image alt text", "imageAlt", product.imageAlt, { wide: true }),
       makeField("Image fallback URL", "imageFallback", product.imageFallback, { wide: true })
@@ -467,10 +546,12 @@
         name,
         category: form.get("category"),
         price,
-        priceValue: price,
+        priceValue: form.get("priceValue").trim() || price,
         priceUnit: "",
         badge: form.get("badge").trim(),
         description: form.get("description").trim(),
+        ingredients: form.get("ingredients").trim(),
+        storage: form.get("storage").trim(),
         excerpt: form.get("excerpt").trim(),
         image: form.get("image").trim(),
         imageFallback: form.get("imageFallback").trim(),
@@ -487,10 +568,12 @@
     const fields = [
       makeField("Facebook page URL", "facebookUrl", data.brand.facebookUrl, { type: "url", wide: true }),
       makeField("Phone number", "phone", data.brand.contact.phone),
+      makeField("Phone display format", "phoneDisplay", data.brand.contact.phoneDisplay),
       makeField("Phone link (tel:...)", "phoneUrl", data.brand.contact.phoneUrl),
       makeField("Contact note", "contactNote", data.brand.contact.note, { wide: true }),
       makeField("Address", "address", data.brand.location.address, { wide: true }),
       makeField("Location / area", "area", data.brand.location.area),
+      makeField("Pickup & meetup location", "pickupMeetup", data.brand.location.pickupMeetup, { wide: true }),
       makeField("Location title", "locationTitle", data.brand.location.title),
       makeField("Map URL", "directionsUrl", data.brand.location.directionsUrl, { type: "url", wide: true }),
       makeField("Hours (one day/time per line, separated by |)", "days", (data.brand.hours.days || []).map((item) => `${item.day} | ${item.time}`).join("\n"), { type: "textarea", wide: true, help: "Example: Tue – Sun | 10:00 am – 6:00 pm" }),
@@ -510,10 +593,12 @@
       const values = new FormData(form);
       data.brand.facebookUrl = values.get("facebookUrl").trim();
       data.brand.contact.phone = values.get("phone").trim();
+      data.brand.contact.phoneDisplay = values.get("phoneDisplay").trim();
       data.brand.contact.phoneUrl = values.get("phoneUrl").trim();
       data.brand.contact.note = values.get("contactNote").trim();
       data.brand.location.address = values.get("address").trim();
       data.brand.location.area = values.get("area").trim();
+      data.brand.location.pickupMeetup = values.get("pickupMeetup").trim();
       data.brand.location.title = values.get("locationTitle").trim();
       data.brand.location.directionsUrl = values.get("directionsUrl").trim();
       data.brand.hours.days = values.get("days").split(/\r?\n/).map((line) => line.trim()).filter(Boolean).map((line) => {
@@ -531,22 +616,30 @@
 
   function renderAllEditors() {
     renderBrandForm();
+    renderTeamEditor();
     renderUpdates();
     renderMedia();
     renderGoods();
     renderContactForm();
   }
 
-  function showEditor() {
-    loginScreen.hidden = true;
-    app.hidden = false;
+  async function showEditor() {
+    const submitButton = $("#login-submit");
+    submitButton.disabled = true;
+    setStatus(loginStatus, "Loading website content…");
     loadWarning.hidden = true;
-    loadData().then(() => {
-      if (!data) return;
-      app.querySelectorAll("button, input, textarea, select").forEach((control) => { control.disabled = false; });
-      renderAllEditors();
-    });
-    restoreGithubSettings();
+    try {
+      await loadData();
+      loginScreen.hidden = true;
+      app.hidden = false;
+      if (data) {
+        app.querySelectorAll("button, input, textarea, select").forEach((control) => { control.disabled = false; });
+        renderAllEditors();
+      }
+      restoreGithubSettings();
+    } finally {
+      submitButton.disabled = false;
+    }
   }
 
   function showGate() {
@@ -652,7 +745,8 @@
         return;
       }
       Object.entries(value).forEach(([key, child]) => {
-        if (key.toLowerCase().includes("image") && typeof child === "string" && child.startsWith("images/")) found.add(child);
+        const normalizedKey = key.toLowerCase();
+        if ((normalizedKey.includes("image") || normalizedKey === "photo") && typeof child === "string" && child.startsWith("images/")) found.add(child);
         if (child && typeof child === "object") visit(child);
       });
     }
@@ -712,20 +806,16 @@
     }
   }
 
-  loginForm.addEventListener("submit", (event) => {
+  loginForm.addEventListener("submit", async (event) => {
     event.preventDefault();
     const code = passcodeInput.value;
-    if (!code) {
-      setStatus(loginStatus, "Enter a passcode.", true);
+    if (code.length < 4) {
+      setStatus(loginStatus, "Passcodes must have at least 4 characters.", true);
       return;
     }
     if (isSetup) {
-      if (code.length < 4) {
-        setStatus(loginStatus, "Choose at least 4 characters.", true);
-        return;
-      }
       localStorage.setItem(PASSCODE_KEY, code);
-      showEditor();
+      await showEditor();
       return;
     }
     if (code !== localStorage.getItem(PASSCODE_KEY)) {
@@ -733,7 +823,7 @@
       passcodeInput.select();
       return;
     }
-    showEditor();
+    await showEditor();
   });
 
   document.addEventListener("click", async (event) => {
@@ -755,6 +845,9 @@
       } else if (kind === "goods") {
         activeItems.goods = data.goods.length;
         renderGoods();
+      } else if (kind === "team") {
+        activeItems.team = data.about.team.length;
+        renderTeamEditor();
       }
       return;
     }

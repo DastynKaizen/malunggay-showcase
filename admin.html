@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#FAF9F6" />
-    <title>Content Editor | Dahon &amp; Cream</title>
+    <title>Content Editor | The Good Leaf Company</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -91,17 +91,17 @@
   <body>
     <main id="login-screen" class="login-screen" hidden>
       <form class="login-card" id="login-form">
-        <div class="admin-brand" style="margin-bottom:22px"><span class="admin-brand-mark" aria-hidden="true">d<span>.</span></span><div><h1>Dahon &amp; Cream</h1><p>Private content editor</p></div></div>
+        <div class="admin-brand" style="margin-bottom:22px"><span class="admin-brand-mark" aria-hidden="true">g<span>.</span></span><div><h1>The Good Leaf Company</h1><p>Private content editor</p></div></div>
         <h2 id="login-title">Welcome back</h2>
         <p id="login-description">Enter your local editor passcode to continue. This browser-only passcode is a casual access gate, not account security.</p>
-        <div class="field"><label for="passcode">Passcode</label><input id="passcode" type="password" autocomplete="current-password" required /></div>
+        <div class="field"><label for="passcode">Passcode</label><input id="passcode" type="password" autocomplete="current-password" minlength="4" required /></div>
         <button class="admin-button primary" id="login-submit" type="submit">Unlock editor</button>
         <p class="status" id="login-status" role="status"></p>
       </form>
     </main>
     <main id="admin-app" class="admin-wrap" hidden>
       <header class="admin-header">
-        <div class="admin-brand"><span class="admin-brand-mark" aria-hidden="true">d<span>.</span></span><div><h1>Dahon &amp; Cream</h1><p>Simple, visual website content editor</p></div></div>
+        <div class="admin-brand"><span class="admin-brand-mark" aria-hidden="true">g<span>.</span></span><div><h1>The Good Leaf Company</h1><p>Simple, visual website content editor</p></div></div>
         <div class="admin-header-actions">
           <button class="admin-button" id="download-json" type="button">Download data.json</button>
           <button class="admin-button" id="change-passcode" type="button">Change passcode</button>
@@ -109,15 +109,16 @@
         </div>
       </header>
       <section class="admin-intro">
-        <p class="eyebrow">Your neighborhood kitchen</p>
+        <p class="eyebrow">Student-led food innovation</p>
         <h2>Make your updates.</h2>
-        <p>Edit your stories, products, videos, and contact details here. Changes are saved as a local draft in this browser; publish them to GitHub when you’re ready.</p>
+        <p>Edit your brand, mission, vision, team, stories, products, videos, and contact details here. Changes are saved as a local draft in this browser; publish them to GitHub when you’re ready.</p>
         <div class="notice" role="note">This page is a convenience editor, not a secure admin service. Its passcode and GitHub token are stored in this browser’s local storage. Use a fine-grained token limited to this repository’s Contents access, and don’t share this browser profile.</div>
         <div class="notice" id="load-warning" hidden></div>
         <p class="status" id="global-status" role="status" aria-live="polite"></p>
       </section>
       <nav class="tab-list" role="tablist" aria-label="Content editor sections">
         <button class="tab-button" id="tab-brand" role="tab" aria-selected="true" aria-controls="panel-brand" data-tab="brand">Brand &amp; Hero</button>
+        <button class="tab-button" id="tab-team" role="tab" aria-selected="false" aria-controls="panel-team" data-tab="team">Mission, Vision &amp; Team</button>
         <button class="tab-button" id="tab-updates" role="tab" aria-selected="false" aria-controls="panel-updates" data-tab="updates">Company Updates (Blog)</button>
         <button class="tab-button" id="tab-media" role="tab" aria-selected="false" aria-controls="panel-media" data-tab="media">Videos &amp; Media</button>
         <button class="tab-button" id="tab-goods" role="tab" aria-selected="false" aria-controls="panel-goods" data-tab="goods">Our Goods &amp; Prices</button>
@@ -126,6 +127,12 @@
       <section class="tab-panel" id="panel-brand" role="tabpanel" aria-labelledby="tab-brand">
         <div class="panel-heading"><div><h3>Brand &amp; Hero</h3><p>Update your business identity and the first message visitors see.</p></div></div>
         <div id="brand-form"></div>
+      </section>
+      <section class="tab-panel" id="panel-team" role="tabpanel" aria-labelledby="tab-team" hidden>
+        <div class="panel-heading"><div><h3>Mission, Vision &amp; Team</h3><p>Edit the company values and manage the organizational chart, including optional member photos.</p></div></div>
+        <div id="company-values-form"></div>
+        <div class="panel-heading team-editor-heading"><div><h3>Our Organizational Structure</h3><p>Add, edit, or remove team members. The first member is shown as the production lead.</p></div><button class="admin-button primary" type="button" data-add="team">＋ Add team member</button></div>
+        <div id="team-editor"></div>
       </section>
       <section class="tab-panel" id="panel-updates" role="tabpanel" aria-labelledby="tab-updates" hidden>
         <div class="panel-heading"><div><h3>Company Updates</h3><p>Share stories and news from your kitchen and community.</p></div><button class="admin-button primary" type="button" data-add="updates">＋ Add story</button></div>
@@ -156,6 +163,6 @@
         <p class="status" id="publish-status" role="status" aria-live="polite"></p>
       </section>
     </main>
-    <script src="admin.js" defer></script>
+    <script src="admin.js?v=2" defer></script>
   </body>
 </html>

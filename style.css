@@ -125,6 +125,34 @@ h2 { margin-bottom: 0; font-size: clamp(39px, 5.2vw, 58px); line-height: 1.06; }
 .highlight-item h3 { margin: 0 0 5px; font-family: var(--display); font-size: 18px; font-weight: 600; }
 .highlight-item p { max-width: 360px; margin: 0; color: #858a80; font-size: 10px; line-height: 1.6; }
 .highlight-arrow { color: #9da69a; font-size: 15px; }
+.mission-vision-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 65px; }
+.values-card { position: relative; min-height: 230px; padding: 34px 38px; border: 1px solid var(--tan); border-radius: 4px; }
+.mission-card { background: var(--green); color: var(--paper); }
+.vision-card { background: #f1f0e9; color: var(--ink); }
+.values-mark { display: inline-block; margin-bottom: 21px; color: var(--tan); font-size: 24px; }
+.values-card h3 { margin: 0 0 12px; font-family: var(--display); font-size: 26px; font-weight: 600; }
+.values-card p { max-width: 600px; margin: 0; color: #dce5d8; font-size: 11px; line-height: 1.9; }
+.vision-card p { color: #6f776b; }
+
+.team-section { padding: 92px 0 102px; background: #f0f3eb; }
+.team-section .section-heading { align-items: end; }
+.team-section .section-heading h2 { max-width: 620px; }
+.team-org-chart { display: grid; justify-items: center; }
+.team-lead-slot { display: flex; justify-content: center; width: 100%; }
+.team-tree-connector { width: 1px; height: 34px; background: var(--tan); }
+.team-tree-connector[hidden] { display: none; }
+.team-member-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; width: 100%; padding-top: 22px; border-top: 1px solid #d9c09f; }
+.team-member { display: flex; align-items: center; gap: 15px; min-width: 0; min-height: 112px; padding: 18px; border: 1px solid #e4e6dc; border-radius: 4px; background: var(--paper); }
+.team-member-lead { width: min(390px, 100%); min-height: 130px; border-color: var(--tan); box-shadow: 0 8px 24px #2233270b; }
+.team-avatar { display: grid; flex: 0 0 58px; place-items: center; width: 58px; height: 58px; overflow: hidden; border: 2px solid #ead3b4; border-radius: 50%; background: var(--green); color: var(--paper); }
+.team-member-lead .team-avatar { flex-basis: 70px; width: 70px; height: 70px; }
+.team-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.team-initials { font-family: var(--display); font-size: 21px; font-weight: 600; letter-spacing: .5px; }
+.team-member-details { min-width: 0; }
+.team-lead-label { display: block; margin-bottom: 5px; color: #9d6f3f; font-size: 8px; font-weight: 800; letter-spacing: .8px; text-transform: uppercase; }
+.team-member h3 { margin: 0 0 5px; font-family: var(--display); font-size: 17px; font-weight: 600; line-height: 1.2; overflow-wrap: anywhere; }
+.team-member p { margin: 0; color: #73796e; font-size: 9px; font-weight: 700; line-height: 1.5; }
+.team-empty { margin: 0; color: var(--muted); font-size: 12px; }
 
 .contact-band { position: relative; overflow: hidden; background: var(--green); color: white; }
 .contact-wrap { position: relative; min-height: 290px; display: flex; align-items: center; justify-content: space-between; gap: 40px; padding-block: 55px; }
@@ -339,6 +367,7 @@ h2 { margin-bottom: 0; font-size: clamp(39px, 5.2vw, 58px); line-height: 1.06; }
   .media-feature { gap: 30px; }
   .media-grid { grid-template-columns: 1fr; gap: 15px; }
   .media-card { grid-template-columns: 142px 1fr; }
+  .team-member-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 640px) {
   .updates-section { padding: 66px 0 72px; }
@@ -346,6 +375,13 @@ h2 { margin-bottom: 0; font-size: clamp(39px, 5.2vw, 58px); line-height: 1.06; }
   .story-filters { gap: 4px; }
   .story-filters .filter-button { padding-inline: 9px; font-size: 8px; }
   .story-grid { gap: 27px 13px; }
+  .mission-vision-grid { grid-template-columns: 1fr; gap: 13px; margin-top: 42px; }
+  .values-card { min-height: 0; padding: 27px 25px; }
+  .values-mark { margin-bottom: 15px; }
+  .team-section { padding: 66px 0 74px; }
+  .team-section .section-heading { margin-bottom: 29px; }
+  .team-member-grid { grid-template-columns: 1fr; gap: 11px; }
+  .team-member { min-height: 100px; }
   .story-image { aspect-ratio: .95 / 1; }
   .story-date { top: 8px; left: 8px; width: 43px; height: 47px; font-size: 7px; }
   .story-date b { font-size: 20px; }

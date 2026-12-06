@@ -515,6 +515,10 @@ function renderAbout(about, brand) {
     about.titlePrefix
   );
   document.querySelector(".about-intro > p:not(.eyebrow)").textContent = about.story;
+  document.querySelector("#mission-title").textContent = about.missionTitle || "Our Mission";
+  document.querySelector("#mission-text").textContent = about.missionText || about.mission || "";
+  document.querySelector("#vision-title").textContent = about.visionTitle || "Our Vision";
+  document.querySelector("#vision-text").textContent = about.visionText || about.vision || "";
   const aboutLink = document.querySelector(".about-intro .text-link");
   aboutLink.href = brand.facebookUrl;
   setAnchorLabel(aboutLink, about.linkLabel);
@@ -535,6 +539,56 @@ function renderAbout(about, brand) {
     return item;
   });
   document.querySelector(".highlight-list").replaceChildren(...highlights);
+  renderTeam(about);
+}
+
+function teamInitials(name) {
+  return name.trim().split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0]).join("").toUpperCase();
+}
+
+function renderTeamMember(member, isLead = false) {
+  const card = createElement("article", `team-member${isLead ? " team-member-lead" : ""}`);
+  const avatar = createElement("div", "team-avatar");
+  avatar.setAttribute("aria-hidden", "true");
+  const initials = createElement("span", "team-initials", teamInitials(member.name));
+  const photo = typeof member.photo === "string" ? member.photo.trim() : "";
+  if (photo) {
+    const image = createElement("img");
+    image.alt = "";
+    image.src = photo;
+    image.addEventListener("error", () => avatar.replaceChildren(initials), { once: true });
+    avatar.append(image);
+  } else {
+    avatar.append(initials);
+  }
+
+  const details = createElement("div", "team-member-details");
+  if (isLead) details.append(createElement("span", "team-lead-label", "Production lead"));
+  details.append(
+    createElement("h3", "", member.name),
+    createElement("p", "", member.role)
+  );
+  card.append(avatar, details);
+  return card;
+}
+
+function renderTeam(about) {
+  document.querySelector("#team-introduction").textContent = about.teamIntroduction || "";
+  const members = Array.isArray(about.team) ? about.team : [];
+  const leadSlot = document.querySelector("#team-lead");
+  const memberGrid = document.querySelector("#team-members");
+  const connector = document.querySelector(".team-tree-connector");
+  leadSlot.replaceChildren();
+  memberGrid.replaceChildren();
+  connector.hidden = members.length < 2;
+
+  if (!members.length) {
+    leadSlot.append(createElement("p", "team-empty", "Team members will be added soon."));
+    return;
+  }
+
+  leadSlot.append(renderTeamMember(members[0], true));
+  memberGrid.append(...members.slice(1).map((member) => renderTeamMember(member)));
 }
 
 function renderFooter(brand) {
@@ -582,7 +636,8 @@ function validatePageData(data) {
   if (
     !data || !data.brand || !data.hero || !data.media || !data.about ||
     !Array.isArray(data.updates) || !Array.isArray(data.media.videos) ||
-    !Array.isArray(data.goods) || !Array.isArray(data.about.highlights)
+    !Array.isArray(data.goods) || !Array.isArray(data.about.highlights) ||
+    !Array.isArray(data.about.team)
   ) {
     throw new Error("data.json is missing required page content.");
   }
