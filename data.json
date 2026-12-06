@@ -1,0 +1,346 @@
+{
+  "brand": {
+    "name": "Dahon & Cream",
+    "logoMark": "d",
+    "tagline": "Homemade goodness, grown from local roots.",
+    "facebookUrl": "https://www.facebook.com/ryle.mabitad",
+    "browserTitle": "Dahon & Cream | Malunggay Ice Cream & Local Goods",
+    "description": "Follow Dahon & Cream for company updates, kitchen stories, videos, Malunggay Ice Cream, and homemade local favorites.",
+    "openGraphTitle": "Dahon & Cream | Malunggay Ice Cream",
+    "openGraphDescription": "A little green, a lot of joy. Discover our small-batch Malunggay Ice Cream and homemade local favorites.",
+    "openGraphImage": "images/company-latest-story.jpg",
+    "openGraphUrl": "https://www.facebook.com/ryle.mabitad",
+    "location": {
+      "title": "Find our kitchen",
+      "area": "Your neighborhood",
+      "address": "[City / Barangay], Philippines",
+      "directionsUrl": "https://maps.google.com/?q=your+location"
+    },
+    "hours": {
+      "title": "Kitchen hours",
+      "days": [
+        { "day": "Tue – Sun", "time": "10:00 am – 6:00 pm" },
+        { "day": "Monday", "time": "Taking a little rest" }
+      ],
+      "note": "Message ahead for fresh-batch availability."
+    },
+    "contact": {
+      "title": "Say hello",
+      "phone": "+63 9XX XXX XXXX",
+      "phoneUrl": "tel:+639000000000",
+      "note": "For orders, questions, or just a hello."
+    },
+    "contactBand": {
+      "eyebrow": "Your next favorite is one message away",
+      "titleLines": ["Shall we save you", "a scoop?"],
+      "button": "Order on Facebook"
+    },
+    "footerCopyright": "© 2026 Dahon & Cream. Made with care.",
+    "footerSignoff": "Small batch. Big heart."
+  },
+  "hero": {
+    "eyebrow": "The latest from our neighborhood kitchen",
+    "titleLines": ["Good things", "are growing."],
+    "titleEmphasis": "are growing.",
+    "description": "From our first signature Malunggay Ice Cream batches to the local treats we make today, there’s always a little something happening at Dahon & Cream.",
+    "featuredStoryId": "milestone",
+    "featuredStoryLabel": "Featured story",
+    "featuredDate": "November 18, 2026",
+    "featuredDateTime": "2026-11-18",
+    "storyButton": "Read Full Story",
+    "goodsButton": "Explore our goods",
+    "note": "Locally made, joyfully shared",
+    "image": "images/company-latest-story.jpg",
+    "imageFallback": "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=1400&q=88",
+    "imageAlt": "A freshly scooped serving of Malunggay Ice Cream",
+    "caption": "Small batch, big-hearted",
+    "stickerTop": "our",
+    "stickerText": "story continues"
+  },
+  "updates": [
+    {
+      "id": "milestone",
+      "category": "events",
+      "categoryLabel": "Company Events",
+      "date": "November 18, 2026",
+      "dateTime": "2026-11-18",
+      "title": "One more year of scoops, smiles, and community",
+      "excerpt": "We celebrated another little milestone with the people who make every batch special.",
+      "ariaLabel": "Read our neighborhood kitchen milestone story",
+      "image": "images/neighborhood-milestone.jpg",
+      "imageFallback": "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=900&q=85",
+      "imageAlt": "A neighborhood gathering around a table",
+      "copy": [
+        "Every scoop carries a little piece of the people and place that made it possible. This month, we’re celebrating another milestone for Dahon & Cream and feeling grateful for every neighbor who has shared a taste, a kind word, or a recommendation.",
+        "We started with a simple idea: bring a familiar local ingredient into a joyful, creamy treat. Today, our kitchen is still small-batch, still local, and still happiest when our goods are shared around the table.",
+        "Thank you for growing with us. Here’s to many more good things, made here."
+      ],
+      "videoUrl": ""
+    },
+    {
+      "id": "batch-day",
+      "category": "behind-scenes",
+      "categoryLabel": "Behind the Scenes",
+      "date": "November 6, 2026",
+      "dateTime": "2026-11-06",
+      "title": "A little peek at Malunggay batch day",
+      "excerpt": "Fresh ingredients, a well-loved recipe, and the careful steps behind our signature scoop.",
+      "ariaLabel": "Read about our small-batch kitchen",
+      "image": "images/batch-day.jpg",
+      "imageFallback": "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=900&q=85",
+      "imageAlt": "A home kitchen ready for a fresh batch",
+      "copy": [
+        "Batch day begins with fresh ingredients, a clean kitchen, and plenty of care. We prepare our Malunggay Ice Cream in small quantities so each batch gets the attention it deserves.",
+        "From blending the signature green into a smooth, creamy base to getting every tub ready for a happy home, there’s a lot of thoughtful work behind each scoop."
+      ],
+      "videoUrl": ""
+    },
+    {
+      "id": "new-pint",
+      "category": "launches",
+      "categoryLabel": "Product Launches",
+      "date": "October 22, 2026",
+      "dateTime": "2026-10-22",
+      "title": "Your favorite green scoop, now by the pint",
+      "excerpt": "Bring a little neighborhood-kitchen goodness home for sharing, seconds, and sweet weekends.",
+      "ariaLabel": "Read about our take-home ice cream pint",
+      "image": "images/ice-cream-pint-launch.jpg",
+      "imageFallback": "https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?auto=format&fit=crop&w=900&q=85",
+      "imageAlt": "A take-home pint of ice cream",
+      "copy": [
+        "Some treats are too good to keep to one scoop. Our Malunggay Ice Cream pint brings the same small-batch favorite home, ready for a quiet evening or a table full of friends.",
+        "Ask us about current availability and pickup when you message to order."
+      ],
+      "videoUrl": ""
+    },
+    {
+      "id": "market-day",
+      "category": "events",
+      "categoryLabel": "Company Events",
+      "date": "October 10, 2026",
+      "dateTime": "2026-10-10",
+      "title": "Thank you for making market day so lovely",
+      "excerpt": "We brought our local favorites to the community and went home with full hearts.",
+      "ariaLabel": "Read about meeting us at the local market",
+      "image": "images/local-market.jpg",
+      "imageFallback": "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=900&q=85",
+      "imageAlt": "Fresh local produce at a market",
+      "copy": [
+        "We loved bringing our homemade goods to the local market and meeting the people behind so many familiar faces online.",
+        "Thank you for stopping by, trying a taste, and sharing your stories with us. We’ll keep you posted about our next community day."
+      ],
+      "videoUrl": ""
+    },
+    {
+      "id": "ingredient-notes",
+      "category": "behind-scenes",
+      "categoryLabel": "Behind the Scenes",
+      "date": "September 27, 2026",
+      "dateTime": "2026-09-27",
+      "title": "Why malunggay belongs in our story",
+      "excerpt": "A familiar local green inspired the flavor that started our small-batch ice cream journey.",
+      "ariaLabel": "Read our ingredient notes",
+      "image": "images/ingredient-notes.jpg",
+      "imageFallback": "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=900&q=85",
+      "imageAlt": "Fresh leafy greens and local ingredients",
+      "copy": [
+        "Malunggay is a familiar part of many local kitchens, and its fresh, earthy character inspired the flavor that started our ice cream journey.",
+        "We pair that local inspiration with a creamy base to make a scoop that feels both comforting and a little unexpected."
+      ],
+      "videoUrl": ""
+    },
+    {
+      "id": "kaya-spread",
+      "category": "launches",
+      "categoryLabel": "Product Launches",
+      "date": "September 12, 2026",
+      "dateTime": "2026-09-12",
+      "title": "A cozy new jar for your breakfast table",
+      "excerpt": "Meet our small-batch coconut kaya spread: silky, fragrant, and lovely on warm bread.",
+      "ariaLabel": "Read about our coconut kaya spread",
+      "image": "images/coconut-kaya.jpg",
+      "imageFallback": "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=85",
+      "imageAlt": "Fresh bread and homemade coconut spread",
+      "copy": [
+        "Our coconut kaya spread is a small-batch pantry treat with a silky texture and a gentle, fragrant sweetness.",
+        "Spread it on warm bread, add a spoonful to breakfast, or enjoy it however you like. Message us to check this week’s availability."
+      ],
+      "videoUrl": ""
+    }
+  ],
+  "media": {
+    "eyebrow": "A little closer, a little louder",
+    "title": "Watch our world.",
+    "titlePrefix": "Watch our ",
+    "titleEmphasis": "world.",
+    "description": "Kitchen moments and stories from our community. Videos can be added here from Facebook, YouTube, or your own camera roll.",
+    "featuredId": "kitchen-tour",
+    "featuredEyebrow": "Featured video",
+    "featuredHeadline": "Come on in. The next batch is almost ready.",
+    "featuredDescription": "Step into our small neighborhood kitchen and see where our Malunggay Ice Cream and local favorites begin.",
+    "videos": [
+      {
+        "id": "kitchen-tour",
+        "title": "A little peek inside our kitchen",
+        "headline": "Come on in. The next batch is almost ready.",
+        "type": "Featured video",
+        "duration": "A little kitchen tour",
+        "ariaLabel": "Play a peek inside our kitchen",
+        "image": "images/kitchen-video-cover.jpg",
+        "imageFallback": "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=1400&q=88",
+        "imageAlt": "A glimpse inside our neighborhood kitchen",
+        "videoUrl": ""
+      },
+      {
+        "id": "fresh-scoop",
+        "title": "Freshly scooped, just for you",
+        "type": "Behind the scenes",
+        "ariaLabel": "Play our fresh scoop video",
+        "image": "images/fresh-scoop-video.jpg",
+        "imageFallback": "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=800&q=85",
+        "imageAlt": "A fresh scoop of Malunggay Ice Cream",
+        "videoUrl": ""
+      },
+      {
+        "id": "market-moments",
+        "title": "Little moments from market day",
+        "type": "Community",
+        "ariaLabel": "Play our community market video",
+        "image": "images/market-video.jpg",
+        "imageFallback": "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=800&q=85",
+        "imageAlt": "A colorful community market",
+        "videoUrl": ""
+      },
+      {
+        "id": "product-story",
+        "title": "The story behind our green scoop",
+        "type": "Our goods",
+        "ariaLabel": "Play our product story video",
+        "image": "images/product-story-video.jpg",
+        "imageFallback": "https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?auto=format&fit=crop&w=800&q=85",
+        "imageAlt": "A scoop of ice cream ready to serve",
+        "videoUrl": ""
+      }
+    ]
+  },
+  "goods": [
+    {
+      "name": "Malunggay Ice Cream Cup",
+      "category": "ice-cream",
+      "price": "₱85",
+      "priceValue": "₱85",
+      "priceUnit": "",
+      "description": "A just-right single serve of our signature creamy Malunggay Ice Cream. Freshly scooped and ready for a happy little break.",
+      "excerpt": "One happy scoop, made for now.",
+      "badge": "Fan favorite",
+      "badgeClass": "",
+      "imageClass": "image-green",
+      "image": "images/malunggay-cup.jpg",
+      "imageFallback": "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=900&q=85",
+      "imageAlt": "Malunggay Ice Cream served in a cup"
+    },
+    {
+      "name": "Malunggay Ice Cream Pint",
+      "category": "ice-cream",
+      "price": "₱280",
+      "priceValue": "₱280",
+      "priceUnit": "",
+      "description": "Take home a pint of our signature Malunggay Ice Cream. Creamy, gently herbal, and perfect for sharing (or keeping all to yourself).",
+      "excerpt": "A little more of your new favorite.",
+      "badge": "Take-home treat",
+      "badgeClass": "badge-tan",
+      "imageClass": "image-sage",
+      "image": "images/malunggay-pint.jpg",
+      "imageFallback": "https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?auto=format&fit=crop&w=900&q=85",
+      "imageAlt": "A pint of homemade Malunggay Ice Cream"
+    },
+    {
+      "name": "Malunggay Ice Cream Tub",
+      "category": "ice-cream",
+      "price": "₱520",
+      "priceValue": "₱520",
+      "priceUnit": "",
+      "description": "A generous tub of small-batch Malunggay Ice Cream for family nights, celebrations, and second servings.",
+      "excerpt": "Made for the whole happy table.",
+      "badge": "Share the joy",
+      "badgeClass": "badge-dark",
+      "imageClass": "image-peach",
+      "image": "images/malunggay-tub.jpg",
+      "imageFallback": "https://images.unsplash.com/photo-1570197788417-0e82375c9371?auto=format&fit=crop&w=900&q=85",
+      "imageAlt": "A tub of creamy green Malunggay Ice Cream"
+    },
+    {
+      "name": "Ube Cheese Pandesal",
+      "category": "other-goods",
+      "price": "₱150 / 6 pcs",
+      "priceValue": "₱150",
+      "priceUnit": "/ 6 pcs",
+      "description": "Soft, fluffy homemade pandesal with a mellow ube swirl and a little cheesy surprise at the center. Baked fresh to order.",
+      "excerpt": "Soft, cheesy, and baked with love.",
+      "badge": "Baked today",
+      "badgeClass": "badge-tan",
+      "imageClass": "image-lilac",
+      "image": "images/ube-cheese-pandesal.jpg",
+      "imageFallback": "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=900&q=85",
+      "imageAlt": "Freshly baked homemade pastries"
+    },
+    {
+      "name": "Coconut Kaya Spread",
+      "category": "other-goods",
+      "price": "₱190 / jar",
+      "priceValue": "₱190",
+      "priceUnit": "/ jar",
+      "description": "A small-batch coconut kaya spread with a silky texture and comforting pandan aroma. Lovely on warm bread, pancakes, or a spoon.",
+      "excerpt": "A cozy little jar for your breakfast.",
+      "badge": "Small batch",
+      "badgeClass": "badge-dark",
+      "imageClass": "image-yellow",
+      "image": "images/coconut-kaya.jpg",
+      "imageFallback": "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=85",
+      "imageAlt": "Homemade coconut spread with fresh bread"
+    },
+    {
+      "name": "Calamansi Honey Cooler",
+      "category": "other-goods",
+      "price": "₱110 / bottle",
+      "priceValue": "₱110",
+      "priceUnit": "/ bottle",
+      "description": "Bright local calamansi meets a touch of honey in this refreshing, ready-to-chill homemade cooler. Best served over ice.",
+      "excerpt": "A bright, zippy sip of sunshine.",
+      "badge": "Chill & sip",
+      "badgeClass": "",
+      "imageClass": "image-blue",
+      "image": "images/calamansi-cooler.jpg",
+      "imageFallback": "https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=900&q=85",
+      "imageAlt": "A refreshing citrus drink served over ice"
+    }
+  ],
+  "about": {
+    "eyebrow": "A neighborhood kind of goodness",
+    "titleLines": ["Good food has", "a good story."],
+    "titlePrefix": "a ",
+    "titleEmphasis": "good story.",
+    "story": "We’re Dahon & Cream, a small local kitchen making Malunggay Ice Cream and homemade Filipino favorites. We believe local ingredients and familiar flavors can make new, joyful memories. Every batch is made with care and a little extra love.",
+    "linkLabel": "Come say hello",
+    "highlights": [
+      {
+        "icon": "✳",
+        "iconClass": "icon-sprout",
+        "title": "Fresh ingredients",
+        "description": "Simple, thoughtful ingredients in every scoop and every batch."
+      },
+      {
+        "icon": "❋",
+        "iconClass": "icon-leaf",
+        "title": "A healthy malunggay twist",
+        "description": "A beloved leafy green brings a fresh, unexpected note to dessert."
+      },
+      {
+        "icon": "⌂",
+        "iconClass": "icon-home",
+        "title": "Made locally",
+        "description": "Homemade in our community, shared one delicious bite at a time."
+      }
+    ]
+  }
+}

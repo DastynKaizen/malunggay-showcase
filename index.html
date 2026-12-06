@@ -4,8 +4,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#FAF9F6" />
-    <meta name="description" content="Small-batch Malunggay Ice Cream and homemade Filipino favorites, made fresh in our neighborhood kitchen." />
+    <meta name="description" content="Follow Dahon & Cream for company updates, kitchen stories, videos, Malunggay Ice Cream, and homemade local favorites." />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Dahon &amp; Cream" />
     <meta property="og:title" content="Dahon & Cream | Malunggay Ice Cream" />
     <meta property="og:description" content="A little green, a lot of joy. Discover our small-batch Malunggay Ice Cream and homemade local favorites." />
     <meta property="og:image" content="images/malunggay-ice-cream-hero.jpg" />
@@ -29,10 +30,11 @@
         </button>
         <div class="nav-links" id="nav-links">
           <a href="#home">Home</a>
-          <a href="#products">Products</a>
+          <a href="#updates">Company Updates</a>
+          <a href="#media">Videos &amp; Media</a>
+          <a href="#products">Our Goods</a>
           <a href="#about">About</a>
-          <a href="#contact">Contact</a>
-          <a class="button button-small button-green nav-order" href="https://www.facebook.com/ryle.mabitad" target="_blank" rel="noreferrer">Order on Facebook <span aria-hidden="true">↗</span></a>
+          <a class="button button-small button-green nav-order" href="https://www.facebook.com/ryle.mabitad" target="_blank" rel="noreferrer">Follow on Facebook <span aria-hidden="true">↗</span></a>
         </div>
       </nav>
     </header>
@@ -40,33 +42,99 @@
     <main>
       <section class="hero wrap" id="home" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-dot"></span> Small batch, made with love</p>
-          <h1 id="hero-title">A little green.<br /><em>A lot of joy.</em></h1>
-          <p class="hero-lede">Meet your new favorite scoop: creamy, cool Malunggay Ice Cream, made fresh right here in our neighborhood kitchen.</p>
+          <p class="eyebrow"><span class="eyebrow-dot"></span> The latest from our neighborhood kitchen</p>
+          <h1 id="hero-title">Good things<br /><em>are growing.</em></h1>
+          <p class="hero-lede">From our first signature Malunggay Ice Cream batches to the local treats we make today, there’s always a little something happening at Dahon &amp; Cream.</p>
+          <div class="featured-date"><span aria-hidden="true">✳</span> Featured story <time datetime="2026-11-18">November 18, 2026</time></div>
           <div class="hero-actions">
-            <a class="button button-green" href="#products">View the menu <span aria-hidden="true">↓</span></a>
-            <a class="button button-outline" href="https://www.facebook.com/ryle.mabitad" target="_blank" rel="noreferrer">Message us <span aria-hidden="true">↗</span></a>
+            <button class="button button-green" type="button" data-open-story="milestone">Read Full Story <span aria-hidden="true">↗</span></button>
+            <a class="button button-outline" href="#products">Explore our goods <span aria-hidden="true">↗</span></a>
           </div>
-          <div class="hero-note"><span class="note-stars" aria-hidden="true">★★★★★</span><span>Made fresh, shared happily</span></div>
+          <div class="hero-note"><span class="note-stars" aria-hidden="true">✳</span><span>Locally made, joyfully shared</span></div>
         </div>
         <div class="hero-visual">
           <div class="hero-photo-wrap">
-            <img class="hero-photo" src="images/malunggay-ice-cream-hero.jpg" data-fallback="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&amp;fit=crop&amp;w=1400&amp;q=88" alt="A scoop of creamy green Malunggay Ice Cream" />
-            <div class="hero-sticker"><span>our</span><strong>signature<br />scoop</strong><span class="sticker-leaf" aria-hidden="true">✳</span></div>
-            <div class="hero-caption"><span class="caption-line"></span><span>Locally made, joyfully scooped</span></div>
+            <img class="hero-photo" src="images/company-latest-story.jpg" data-fallback="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&amp;fit=crop&amp;w=1400&amp;q=88" alt="A freshly scooped serving of Malunggay Ice Cream" />
+            <div class="hero-sticker"><span>our</span><strong>story<br />continues</strong><span class="sticker-leaf" aria-hidden="true">✳</span></div>
+            <div class="hero-caption"><span class="caption-line"></span><span>Small batch, big-hearted</span></div>
           </div>
           <span class="hero-sunburst" aria-hidden="true">✳</span>
           <span class="hero-doodle" aria-hidden="true">good<br />things<br />grow</span>
         </div>
-        <a class="scroll-cue" href="#products"><span>Scroll to discover</span><span aria-hidden="true">↓</span></a>
+        <a class="scroll-cue" href="#updates"><span>Scroll to discover</span><span aria-hidden="true">↓</span></a>
+      </section>
+
+      <section class="updates-section" id="updates" aria-labelledby="updates-title">
+        <div class="wrap">
+          <div class="section-heading">
+            <div><p class="eyebrow">From our kitchen and community</p><h2 id="updates-title">Company <em>happenings.</em></h2></div>
+            <p class="section-intro">New batches, familiar faces, and little milestones worth sharing. Pull up a chair and catch up with us.</p>
+          </div>
+          <div class="updates-toolbar">
+            <div class="filter-list story-filters" role="group" aria-label="Filter company updates">
+              <button class="filter-button is-active" type="button" data-story-filter="all" aria-pressed="true">All Posts</button>
+              <button class="filter-button" type="button" data-story-filter="events" aria-pressed="false">Company Events</button>
+              <button class="filter-button" type="button" data-story-filter="behind-scenes" aria-pressed="false">Behind the Scenes</button>
+              <button class="filter-button" type="button" data-story-filter="launches" aria-pressed="false">Product Launches</button>
+            </div>
+          </div>
+          <div class="story-grid" id="story-grid">
+            <article class="story-card" data-story-category="events">
+              <a class="story-image" href="#story-1" data-open-story="milestone" aria-label="Read our neighborhood kitchen milestone story"><img src="images/neighborhood-milestone.jpg" data-fallback="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="A neighborhood gathering around a table" loading="lazy" /><span class="story-date"><b>18</b> NOV</span></a>
+              <div class="story-content"><p class="story-meta"><span>Company Events</span><time datetime="2026-11-18">November 18, 2026</time></p><h3>One more year of scoops, smiles, and community</h3><p>We celebrated another little milestone with the people who make every batch special.</p><button class="story-read" type="button" data-open-story="milestone">Read More <span aria-hidden="true">↗</span></button></div>
+            </article>
+            <article class="story-card" data-story-category="behind-scenes">
+              <a class="story-image" href="#story-2" data-open-story="batch-day" aria-label="Read about our small-batch kitchen"><img src="images/batch-day.jpg" data-fallback="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="A home kitchen ready for a fresh batch" loading="lazy" /><span class="story-date"><b>06</b> NOV</span></a>
+              <div class="story-content"><p class="story-meta"><span>Behind the Scenes</span><time datetime="2026-11-06">November 6, 2026</time></p><h3>A little peek at Malunggay batch day</h3><p>Fresh ingredients, a well-loved recipe, and the careful steps behind our signature scoop.</p><button class="story-read" type="button" data-open-story="batch-day">Read More <span aria-hidden="true">↗</span></button></div>
+            </article>
+            <article class="story-card" data-story-category="launches">
+              <a class="story-image" href="#story-3" data-open-story="new-pint" aria-label="Read about our take-home ice cream pint"><img src="images/ice-cream-pint-launch.jpg" data-fallback="https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="A take-home pint of ice cream" loading="lazy" /><span class="story-date"><b>22</b> OCT</span></a>
+              <div class="story-content"><p class="story-meta"><span>Product Launches</span><time datetime="2026-10-22">October 22, 2026</time></p><h3>Your favorite green scoop, now by the pint</h3><p>Bring a little neighborhood-kitchen goodness home for sharing, seconds, and sweet weekends.</p><button class="story-read" type="button" data-open-story="new-pint">Read More <span aria-hidden="true">↗</span></button></div>
+            </article>
+            <article class="story-card" data-story-category="events">
+              <a class="story-image" href="#story-4" data-open-story="market-day" aria-label="Read about meeting us at the local market"><img src="images/local-market.jpg" data-fallback="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Fresh local produce at a market" loading="lazy" /><span class="story-date"><b>10</b> OCT</span></a>
+              <div class="story-content"><p class="story-meta"><span>Company Events</span><time datetime="2026-10-10">October 10, 2026</time></p><h3>Thank you for making market day so lovely</h3><p>We brought our local favorites to the community and went home with full hearts.</p><button class="story-read" type="button" data-open-story="market-day">Read More <span aria-hidden="true">↗</span></button></div>
+            </article>
+            <article class="story-card" data-story-category="behind-scenes">
+              <a class="story-image" href="#story-5" data-open-story="ingredient-notes" aria-label="Read our ingredient notes"><img src="images/ingredient-notes.jpg" data-fallback="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Fresh leafy greens and local ingredients" loading="lazy" /><span class="story-date"><b>27</b> SEP</span></a>
+              <div class="story-content"><p class="story-meta"><span>Behind the Scenes</span><time datetime="2026-09-27">September 27, 2026</time></p><h3>Why malunggay belongs in our story</h3><p>A familiar local green inspired the flavor that started our small-batch ice cream journey.</p><button class="story-read" type="button" data-open-story="ingredient-notes">Read More <span aria-hidden="true">↗</span></button></div>
+            </article>
+            <article class="story-card" data-story-category="launches">
+              <a class="story-image" href="#story-6" data-open-story="kaya-spread" aria-label="Read about our coconut kaya spread"><img src="images/coconut-kaya.jpg" data-fallback="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Fresh bread and homemade coconut spread" loading="lazy" /><span class="story-date"><b>12</b> SEP</span></a>
+              <div class="story-content"><p class="story-meta"><span>Product Launches</span><time datetime="2026-09-12">September 12, 2026</time></p><h3>A cozy new jar for your breakfast table</h3><p>Meet our small-batch coconut kaya spread: silky, fragrant, and lovely on warm bread.</p><button class="story-read" type="button" data-open-story="kaya-spread">Read More <span aria-hidden="true">↗</span></button></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="media-section" id="media" aria-labelledby="media-title">
+        <div class="wrap">
+          <div class="section-heading">
+            <div><p class="eyebrow">A little closer, a little louder</p><h2 id="media-title">Watch our <em>world.</em></h2></div>
+            <p class="section-intro">Kitchen moments and stories from our community. Videos can be added here from Facebook, YouTube, or your own camera roll.</p>
+          </div>
+          <div class="media-feature">
+            <div class="media-feature-player">
+              <img src="images/kitchen-video-cover.jpg" data-fallback="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&amp;fit=crop&amp;w=1400&amp;q=88" alt="A glimpse inside our neighborhood kitchen" loading="lazy" />
+              <button class="media-play" type="button" data-open-media="kitchen-tour" aria-label="Play a peek inside our kitchen"><span aria-hidden="true">▶</span></button>
+              <span class="media-duration">A little kitchen tour</span>
+            </div>
+            <div class="media-feature-copy"><p class="eyebrow">Featured video</p><h3>Come on in. The next batch is almost ready.</h3><p>Step into our small neighborhood kitchen and see where our Malunggay Ice Cream and local favorites begin.</p><button class="story-read" type="button" data-open-media="kitchen-tour">Play the video <span aria-hidden="true">↗</span></button></div>
+          </div>
+          <div class="media-grid">
+            <article class="media-card"><button class="media-thumb" type="button" data-open-media="fresh-scoop" aria-label="Play our fresh scoop video"><img src="images/fresh-scoop-video.jpg" data-fallback="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="A fresh scoop of Malunggay Ice Cream" loading="lazy" /><span class="play-icon" aria-hidden="true">▶</span></button><div><span class="media-type">Behind the scenes</span><h3>Freshly scooped, just for you</h3></div></article>
+            <article class="media-card"><button class="media-thumb" type="button" data-open-media="market-moments" aria-label="Play our community market video"><img src="images/market-video.jpg" data-fallback="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="A colorful community market" loading="lazy" /><span class="play-icon" aria-hidden="true">▶</span></button><div><span class="media-type">Community</span><h3>Little moments from market day</h3></div></article>
+            <article class="media-card"><button class="media-thumb" type="button" data-open-media="product-story" aria-label="Play our product story video"><img src="images/product-story-video.jpg" data-fallback="https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?auto=format&amp;fit=crop&amp;w=800&amp;q=85" alt="A scoop of ice cream ready to serve" loading="lazy" /><span class="play-icon" aria-hidden="true">▶</span></button><div><span class="media-type">Our goods</span><h3>The story behind our green scoop</h3></div></article>
+          </div>
+        </div>
       </section>
 
       <section class="products-section" id="products" aria-labelledby="products-title">
         <div class="wrap products-wrap">
           <div class="section-heading">
             <div>
-              <p class="eyebrow">A little something for everyone</p>
-              <h2 id="products-title">Good things, <em>made here.</em></h2>
+              <p class="eyebrow">Made in our neighborhood kitchen</p>
+              <h2 id="products-title">Our local <em>goods.</em></h2>
             </div>
             <p class="section-intro">From our much-loved green scoop to pantry treats made in small batches, there’s always something good on the table.</p>
           </div>
@@ -105,6 +173,7 @@
             </article>
           </div>
           <p class="menu-footnote">Prices are placeholders. Send us a message for today’s availability.</p>
+          <div class="goods-order"><p>Found something you love?</p><a class="button button-green" href="https://www.facebook.com/ryle.mabitad" target="_blank" rel="noreferrer">Message to Order <span aria-hidden="true">↗</span></a></div>
         </div>
       </section>
 
@@ -113,7 +182,7 @@
           <div class="about-intro">
             <p class="eyebrow">A neighborhood kind of goodness</p>
             <h2 id="about-title">Good food has<br />a <em>good story.</em></h2>
-            <p>We’re a small local kitchen with a soft spot for familiar flavors and fresh ideas. Every batch is made with care, good ingredients, and a little extra love.</p>
+            <p>We’re Dahon &amp; Cream, a small local kitchen making Malunggay Ice Cream and homemade Filipino favorites. We believe local ingredients and familiar flavors can make new, joyful memories. Every batch is made with care and a little extra love.</p>
             <a class="text-link" href="https://www.facebook.com/ryle.mabitad" target="_blank" rel="noreferrer">Come say hello <span aria-hidden="true">↗</span></a>
           </div>
           <div class="highlight-list">
@@ -147,6 +216,24 @@
       <button class="dialog-close" type="button" aria-label="Close product details">×</button>
       <div class="dialog-image"><img src="" alt="" /></div>
       <div class="dialog-content"><p class="eyebrow">Made fresh, just for you</p><h2 id="dialog-title"></h2><p class="dialog-description"></p><div class="dialog-bottom"><strong class="dialog-price"></strong><a class="button button-green dialog-order" href="https://www.facebook.com/ryle.mabitad" target="_blank" rel="noreferrer">Ask about this <span aria-hidden="true">↗</span></a></div></div>
+    </dialog>
+
+    <dialog class="story-dialog" aria-labelledby="story-dialog-title">
+      <button class="dialog-close" type="button" aria-label="Close article">×</button>
+      <div class="story-dialog-image"><img src="" alt="" /></div>
+      <article class="story-dialog-content">
+        <p class="eyebrow story-dialog-meta"></p>
+        <h2 id="story-dialog-title"></h2>
+        <div class="story-dialog-copy"></div>
+        <div class="story-dialog-video" hidden></div>
+      </article>
+    </dialog>
+
+    <dialog class="media-dialog" aria-labelledby="media-dialog-title">
+      <button class="dialog-close" type="button" aria-label="Close video">×</button>
+      <h2 id="media-dialog-title"></h2>
+      <div class="media-dialog-player"></div>
+      <p class="media-dialog-note" hidden></p>
     </dialog>
   </body>
 </html>
