@@ -190,11 +190,12 @@
       "badge": "Affordable",
       "badgeClass": "badge-tan",
       "imageClass": "image-green",
-      "image": "images/malunggay-cup.jpg",
+      "image": "images/945579179-1897904127868202-5224649098470975555-n-1796570581197.png",
       "imageFallback": "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=900&q=85",
       "imageAlt": "A serving of Malunggay Ice Cream",
       "ingredients": "Fresh malunggay, milk, sugar, cream, kremdensada, evaporated milk, natural flavor",
-      "storage": "Keep frozen at -18°C or below"
+      "storage": "Keep frozen at -18°C or below",
+      "id": "malunggay-ice-cream-5-oz"
     }
   ],
   "about": {
