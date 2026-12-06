@@ -457,6 +457,12 @@
         }
         if (id) return { kind: "iframe", src: `https://www.youtube.com/embed/${encodeURIComponent(id)}` };
       }
+      if (host === "drive.google.com" && parsed.protocol === "https:") {
+        const parts = parsed.pathname.split("/").filter(Boolean);
+        if (parts[0] === "file" && parts[1] === "d" && parts[2] && parts[3] === "preview") {
+          return { kind: "iframe", src: `https://drive.google.com${parsed.pathname}${parsed.search}` };
+        }
+      }
       if (["facebook.com", "m.facebook.com", "fb.watch"].includes(host)) {
         return { kind: "iframe", src: `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(trimmed)}&show_text=false&width=560` };
       }
@@ -480,8 +486,8 @@
       preview.append(frame);
     } else {
       preview.append(el("div", { className: "embed-empty" }, info.kind === "fallback"
-        ? "This link cannot be embedded here. It will still be saved; try a YouTube, Facebook, or MP4 URL."
-        : "Paste a YouTube, Facebook video, or MP4 URL to preview it."));
+        ? "This link cannot be embedded here. It will still be saved; try a YouTube, Facebook, Google Drive /preview, or MP4 URL."
+        : "Paste a YouTube, Facebook video, Google Drive /preview, or MP4 URL to preview it."));
     }
   }
 
@@ -494,7 +500,7 @@
       makeField("Accessible play label", "ariaLabel", video.ariaLabel),
       makeField("Image alt text", "imageAlt", video.imageAlt, { wide: true }),
       makeField("Cover image fallback URL", "imageFallback", video.imageFallback, { wide: true }),
-      makeField("Video URL (YouTube, Facebook, or MP4)", "videoUrl", video.videoUrl, { wide: true })
+      makeField("Video URL (YouTube, Facebook, Google Drive /preview, or MP4)", "videoUrl", video.videoUrl, { wide: true })
     ];
     fields.unshift(makeField("Video ID", "id", video.id || "", { help: "Keep it short and unique." }));
     fields.push(makeImageField("Cover image", "image", video.image, { alt: video.imageAlt }));
@@ -879,6 +885,24 @@
   });
 
   document.addEventListener("click", async (event) => {
+    const shortcut = event.target.closest("[data-open-tab]");
+    if (shortcut) {
+      const targetTab = Array.from(document.querySelectorAll(".tab-button"))
+        .find((button) => button.dataset.tab === shortcut.dataset.openTab);
+      if (!targetTab) {
+        setStatus(globalStatus, "That help section is unavailable.", true);
+        return;
+      }
+      const targetPanel = document.getElementById(targetTab.getAttribute("aria-controls"));
+      if (!targetPanel) {
+        setStatus(globalStatus, "That help section is unavailable.", true);
+        return;
+      }
+      targetTab.click();
+      targetTab.focus();
+      targetPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
     const tab = event.target.closest("[data-tab]");
     if (tab) {
       document.querySelectorAll(".tab-button").forEach((button) => button.setAttribute("aria-selected", String(button === tab)));

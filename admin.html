@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="style.css?v=5" />
+    <link rel="stylesheet" href="style.css?v=6" />
     <style>
       :root { --admin-paper: #FAF9F6; --admin-green: #2D5A27; --admin-tan: #D4A373; --admin-ink: #223327; --admin-muted: #73796e; --admin-line: #e4e6dc; }
       body { min-height: 100vh; background: var(--admin-paper); }
@@ -118,6 +118,15 @@
         <div class="notice" id="load-warning" hidden></div>
         <p class="status" id="global-status" role="status" aria-live="polite"></p>
       </section>
+      <details class="quick-start-help">
+        <summary>Need help? Click for a quick 4-step guide</summary>
+        <ol class="quick-start-steps">
+          <li><strong>1. Edit or pick an image</strong><span>Make your text changes or choose an image with <b>Browse…</b>.</span></li>
+          <li><strong>2. Save that card</strong><span>A picked photo is only a preview. Click <b>Save changes</b> (or that section’s labeled Save button) before publishing.</span></li>
+          <li><strong>3. Publish to GitHub</strong><span>Scroll to <b>GitHub Publish Settings</b> and click <b>Publish Live to GitHub</b>.</span></li>
+          <li><strong>4. Wait, then refresh</strong><span>Allow about 1–2 minutes, then hard-refresh with <b>Ctrl + Shift + R</b> (or refresh on mobile).</span></li>
+        </ol>
+      </details>
       <nav class="tab-list" role="tablist" aria-label="Content editor sections">
         <button class="tab-button" id="tab-brand" role="tab" aria-selected="true" aria-controls="panel-brand" data-tab="brand">Brand &amp; Hero</button>
         <button class="tab-button" id="tab-team" role="tab" aria-selected="false" aria-controls="panel-team" data-tab="team">Mission, Vision &amp; Team</button>
@@ -125,6 +134,7 @@
         <button class="tab-button" id="tab-media" role="tab" aria-selected="false" aria-controls="panel-media" data-tab="media">Videos &amp; Media</button>
         <button class="tab-button" id="tab-goods" role="tab" aria-selected="false" aria-controls="panel-goods" data-tab="goods">Our Goods &amp; Prices</button>
         <button class="tab-button" id="tab-contact" role="tab" aria-selected="false" aria-controls="panel-contact" data-tab="contact">Contact &amp; Links</button>
+        <button class="tab-button" id="tab-help" role="tab" aria-selected="false" aria-controls="panel-help" data-tab="help">How to Use (Help)</button>
       </nav>
       <section class="tab-panel" id="panel-brand" role="tabpanel" aria-labelledby="tab-brand">
         <div class="panel-heading"><div><h3>Brand &amp; Hero</h3><p>Update your business identity and the first message visitors see.</p></div></div>
@@ -152,6 +162,71 @@
         <div class="panel-heading"><div><h3>Contact &amp; Links</h3><p>Set the links and details customers use to find and contact you.</p></div></div>
         <div id="contact-form"></div>
       </section>
+      <section class="tab-panel" id="panel-help" role="tabpanel" aria-labelledby="tab-help" hidden>
+        <div class="panel-heading"><div><h3>How to Use (Help)</h3><p>A friendly guide to editing, saving, publishing, and troubleshooting your website updates.</p></div></div>
+        <div class="help-guide">
+          <section class="help-workflow" aria-labelledby="help-workflow-title">
+            <p class="eyebrow">Most important rule</p>
+            <h4 id="help-workflow-title">The Golden 3-Step Workflow</h4>
+            <ol>
+              <li><strong>Edit / Pick Image (Browse…)</strong><span>Make your text changes or choose a photo file. Pasting an image path or URL is also okay.</span></li>
+              <li><strong>Click “Save changes” on that card</strong><span>Picking a photo only previews it. You <b>MUST</b> save that section first; some forms use a specific button label such as <b>Save contact details</b>. Do not refresh the page before publishing.</span></li>
+              <li><strong>Click “Publish Live to GitHub”</strong><span>Scroll down to <b>GitHub Publish Settings</b>, click <b>Publish Live to GitHub</b>, and wait about 1–2 minutes for the live site to update. Then press <b>Ctrl + Shift + R</b> on desktop or refresh on mobile.</span></li>
+            </ol>
+          </section>
+
+          <section class="help-cheatsheet" aria-labelledby="help-cheatsheet-title">
+            <h4 id="help-cheatsheet-title">What Each Tab Controls</h4>
+            <div class="help-guide-grid">
+              <article class="help-topic">
+                <h5>Brand &amp; Hero</h5>
+                <p>Business name, circular brand logo, homepage tagline, and the main hero ice cream photo.</p>
+                <button class="help-tab-link" type="button" data-open-tab="brand">Open Brand &amp; Hero ↗</button>
+              </article>
+              <article class="help-topic">
+                <h5>Mission, Vision &amp; Team</h5>
+                <p>Mission and Vision statements plus the 7 Organizational Chart members: names, roles, and circular portraits.</p>
+                <button class="help-tab-link" type="button" data-open-tab="team">Open Mission, Vision &amp; Team ↗</button>
+              </article>
+              <article class="help-topic">
+                <h5>Company Updates (Blog)</h5>
+                <p>Announcements, promotions, and pre-order posts.</p>
+                <button class="help-tab-link" type="button" data-open-tab="updates">Open Company Updates ↗</button>
+              </article>
+              <article class="help-topic">
+                <h5>Videos &amp; Media</h5>
+                <p>TV and Radio advertisements. Paste a YouTube, Facebook, or Google Drive <code>/preview</code> link. Do not upload a raw 352 MB video file—GitHub rejects files over 100 MB.</p>
+                <button class="help-tab-link" type="button" data-open-tab="media">Open Videos &amp; Media ↗</button>
+              </article>
+              <article class="help-topic">
+                <h5>Our Goods &amp; Prices</h5>
+                <p>Product name, ₱25 price, description, main cup photo, and the optional second promotional poster shown in Quick View.</p>
+                <button class="help-tab-link" type="button" data-open-tab="goods">Open Our Goods &amp; Prices ↗</button>
+              </article>
+              <article class="help-topic">
+                <h5>Contact &amp; Links</h5>
+                <p>Phone: 0965 812 2623; Maramag / CMU pickup details; and the official Facebook page.</p>
+                <p><a class="help-tab-link" href="https://www.facebook.com/profile.php?id=61587491836593" target="_blank" rel="noreferrer">Official page: <code>https://www.facebook.com/profile.php?id=61587491836593</code></a></p>
+                <button class="help-tab-link" type="button" data-open-tab="contact">Open Contact &amp; Links ↗</button>
+              </article>
+            </div>
+          </section>
+
+          <section class="help-troubleshooting" aria-labelledby="help-troubleshooting-title">
+            <h4 id="help-troubleshooting-title">Quick Troubleshooting</h4>
+            <div class="help-guide-grid">
+              <article class="help-topic">
+                <h5>Photo does not appear on the main site?</h5>
+                <p>Re-select the file, click <b>Save changes</b> on its card, then click <b>Publish Live to GitHub</b>. Do not refresh between choosing the file and publishing.</p>
+              </article>
+              <article class="help-topic">
+                <h5>“HTTP 401 Bad credentials”?</h5>
+                <p>Paste a valid fine-grained GitHub token with <b>Contents: Read and write</b>, then click <b>Save settings on this browser</b> and try publishing again.</p>
+              </article>
+            </div>
+          </section>
+        </div>
+      </section>
       <section class="settings-card" id="github-settings">
         <h4>GitHub Publish Settings</h4>
         <p>Publish uploads in <code>images/</code> first, then commit your edited <code>data.json</code>. Use a fine-grained Personal Access Token with Contents: Read and write for this repository only. Each file is committed separately through GitHub’s Contents API.</p>
@@ -165,6 +240,6 @@
         <p class="status" id="publish-status" role="status" aria-live="polite"></p>
       </section>
     </main>
-    <script src="admin.js?v=5" defer></script>
+    <script src="admin.js?v=7" defer></script>
   </body>
 </html>

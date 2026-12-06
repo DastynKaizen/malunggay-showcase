@@ -135,6 +135,17 @@ function normalizeVideoSource(rawUrl = "") {
       }
     }
 
+    if (host === "drive.google.com" && parsed.protocol === "https:") {
+      const parts = parsed.pathname.split("/").filter(Boolean);
+      if (parts[0] === "file" && parts[1] === "d" && parts[2] && parts[3] === "preview") {
+        return {
+          kind: "iframe",
+          src: `https://drive.google.com${parsed.pathname}${parsed.search}`,
+          fallbackUrl: trimmed
+        };
+      }
+    }
+
     if (host === "facebook.com" || host === "m.facebook.com" || host === "fb.watch") {
       const encoded = encodeURIComponent(trimmed);
       return {
@@ -204,7 +215,7 @@ function renderVideoPlayer(container, rawUrl, title, noteEl) {
     noteEl,
     info.fallbackUrl
       ? "This link cannot be embedded directly inside the box. Open it here:"
-      : "No video link added yet. Paste a YouTube, Facebook video, or .mp4 URL in admin.html."
+      : "No video link added yet. Paste a YouTube, Facebook video, Google Drive /preview, or .mp4 URL in admin.html."
   );
 }
 
