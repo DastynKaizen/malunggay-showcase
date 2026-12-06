@@ -2,6 +2,7 @@
   "brand": {
     "name": "The Good Leaf Company",
     "logoMark": "g",
+    "logoImage": "",
     "tagline": "Sustansya ng Malunggay, Sarap ng Ice Cream!",
     "facebookUrl": "https://www.facebook.com/ryle.mabitad",
     "browserTitle": "The Good Leaf Company | Malunggay Ice Cream",
@@ -202,16 +203,6 @@
     "visionTitle": "Our Vision",
     "visionText": "Our vision is to become a recognized and trusted student-led food business known for its unique and nutritious food innovations. We aspire to inspire more people to appreciate locally available ingredients and discover that nutrition and deliciousness can go together.",
     "whyChoose": "We are more than just an ordinary ice cream business. We bring creativity and nutrition together in one affordable product. Our Malunggay Ice Cream represents our commitment to innovation, teamwork, and providing customers with something different to enjoy. By choosing our product, you are supporting a student-led business that believes in turning simple ingredients into something special.",
-    "teamIntroduction": "The Good Leaf Company believes that teamwork, cooperation, and proper management are important in running a successful business. Our members share responsibilities across production, finance, marketing, sales, budgeting, social media, and logistics. Through collaboration and shared commitment, we work together to provide quality and affordable Malunggay Ice Cream.",
-    "team": [
-      { "name": "Ryle Mabitad", "role": "Production Manager", "isLead": true, "photo": "" },
-      { "name": "Emailyn Ruba", "role": "Financial Manager", "photo": "" },
-      { "name": "Michaela Paculanan", "role": "Marketing Manager", "photo": "" },
-      { "name": "Jeah Mae Bellita", "role": "Sales Manager", "photo": "" },
-      { "name": "Jamaica Flores", "role": "Budgeting", "photo": "" },
-      { "name": "Charisse Frias", "role": "Social Media Coordination", "photo": "" },
-      { "name": "Venz Ornopia", "role": "Logistic Manager", "photo": "" }
-    ],
     "linkLabel": "Come say hello",
     "highlights": [
       {
@@ -232,6 +223,18 @@
         "title": "Student-made and affordable",
         "description": "A student-made innovation that brings nutrition and sweetness together for only ₱25."
       }
+    ]
+  },
+  "team": {
+    "introduction": "The Good Leaf Company believes that teamwork, cooperation, and proper management are important in running a successful business. Our members share responsibilities across production, finance, marketing, sales, budgeting, social media, and logistics. Through collaboration and shared commitment, we work together to provide quality and affordable Malunggay Ice Cream.",
+    "members": [
+      { "name": "Ryle Mabitad", "role": "Production Manager", "isLead": true, "photo": "" },
+      { "name": "Emailyn Ruba", "role": "Financial Manager", "photo": "" },
+      { "name": "Michaela Paculanan", "role": "Marketing Manager", "photo": "" },
+      { "name": "Jeah Mae Bellita", "role": "Sales Manager", "photo": "" },
+      { "name": "Jamaica Flores", "role": "Budgeting", "photo": "" },
+      { "name": "Charisse Frias", "role": "Social Media Coordination", "photo": "" },
+      { "name": "Venz Ornopia", "role": "Logistic Manager", "photo": "" }
     ]
   }
 }

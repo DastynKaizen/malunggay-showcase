@@ -19,6 +19,7 @@
   const globalStatus = $("#global-status");
   const loadWarning = $("#load-warning");
   const pendingUploads = new Map();
+  const pendingUploadPreviews = new Map();
   let data;
   let activeItems = { updates: 0, media: 0, goods: 0, team: 0 };
   let isSetup = false;
@@ -61,14 +62,24 @@
       if (savedDraft) {
         data = JSON.parse(savedDraft);
         setStatus(globalStatus, "Loaded your saved browser draft.");
-        return;
+      } else {
+        const response = await fetch(`./data.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!response.ok) throw new Error(`data.json returned HTTP ${response.status}.`);
+        data = await response.json();
       }
-      const response = await fetch(`./data.json?t=${Date.now()}`, { cache: "no-store" });
-      if (!response.ok) throw new Error(`data.json returned HTTP ${response.status}.`);
-      data = await response.json();
-      if (!data.brand || !data.hero || !data.media || !Array.isArray(data.updates) || !Array.isArray(data.goods)) {
+      if (!data.brand || !data.hero || !data.media || !data.about || !Array.isArray(data.updates) || !Array.isArray(data.goods)) {
         throw new Error("data.json is missing expected content sections.");
       }
+      if (!data.team) data.team = {};
+      if (!Array.isArray(data.team.members)) {
+        if (Array.isArray(data.about.team)) data.team.members = data.about.team;
+        else throw new Error("data.json is missing team members.");
+      }
+      if (typeof data.team.introduction !== "string") {
+        data.team.introduction = safeText(data.about.teamIntroduction);
+      }
+      delete data.about.team;
+      delete data.about.teamIntroduction;
     } catch (error) {
       data = null;
       loadWarning.hidden = false;
@@ -87,6 +98,27 @@
     });
     if (text) node.textContent = text;
     return node;
+  }
+
+  function imagePreviewSource(path) {
+    return pendingUploadPreviews.get(path) || path;
+  }
+
+  function renderAdminBrandLogo(imagePath, logoMark) {
+    document.querySelectorAll(".admin-brand-mark").forEach((mark) => {
+      const renderFallback = () => {
+        mark.replaceChildren(document.createTextNode(safeText(logoMark) || "g"), el("span", {}, "."));
+      };
+      const path = safeText(imagePath).trim();
+      if (!path) {
+        renderFallback();
+        return;
+      }
+      const image = el("img", { alt: "" });
+      image.addEventListener("error", renderFallback, { once: true });
+      mark.replaceChildren(image);
+      image.src = imagePreviewSource(path);
+    });
   }
 
   function makeField(labelText, name, value, options = {}) {
@@ -125,14 +157,18 @@
     path.value = safeText(value);
     const upload = el("input", { type: "file", accept: "image/*", dataset: { uploadImage: name }, ariaLabel: `Upload ${label.toLowerCase()}` });
     const preview = el("img", { className: "image-preview", alt: initial.alt || "" });
-    preview.hidden = !path.value;
-    if (path.value) preview.src = path.value;
     tools.append(path, upload);
     wrapper.append(labelNode, tools, preview, el("small", {}, "Paste an image path or URL, or choose a file to stage it in images/ for publishing."));
     path.addEventListener("input", () => {
-      preview.src = path.value;
-      preview.hidden = !path.value;
+      const imagePath = path.value.trim();
+      preview.hidden = !imagePath;
+      if (imagePath) preview.src = imagePreviewSource(imagePath);
+      else preview.removeAttribute("src");
+      if (typeof initial.onPathChange === "function") initial.onPathChange(imagePath);
     });
+    preview.addEventListener("load", () => { preview.hidden = false; });
+    preview.addEventListener("error", () => { preview.hidden = true; });
+    path.dispatchEvent(new Event("input"));
     return { wrapper, path, preview };
   }
 
@@ -165,9 +201,20 @@
     const brand = data.brand;
     const hero = data.hero;
     const about = data.about;
+    const team = data.team;
+    renderAdminBrandLogo(brand.logoImage, brand.logoMark);
+    const logoMarkField = makeField("Logo letter", "brand.logoMark", brand.logoMark);
+    const logoImageField = makeImageField("Brand logo image", "brand.logoImage", brand.logoImage, {
+      alt: `${brand.name} logo`,
+      onPathChange: (path) => renderAdminBrandLogo(path, logoMarkField.control.value)
+    });
+    logoMarkField.control.addEventListener("input", () => {
+      if (!logoImageField.path.value.trim()) renderAdminBrandLogo("", logoMarkField.control.value);
+    });
     const fields = [
       makeField("Business name", "brand.name", brand.name),
-      makeField("Logo letter", "brand.logoMark", brand.logoMark),
+      logoMarkField,
+      logoImageField,
       makeField("Short tagline", "brand.tagline", brand.tagline),
       makeField("Browser page title", "brand.browserTitle", brand.browserTitle, { wide: true }),
       makeField("Meta description", "brand.description", brand.description, { type: "textarea", wide: true }),
@@ -193,6 +240,7 @@
     container.append(makeFormCard("Business & homepage", fields, (form) => {
       brand.name = form.get("brand.name").trim();
       brand.logoMark = form.get("brand.logoMark").trim();
+      brand.logoImage = form.get("brand.logoImage").trim();
       brand.tagline = form.get("brand.tagline").trim();
       brand.browserTitle = form.get("brand.browserTitle").trim();
       brand.description = form.get("brand.description").trim();
@@ -214,12 +262,13 @@
       makeField("Vision title", "about.visionTitle", about.visionTitle, { wide: true }),
       makeField("Vision text", "about.visionText", about.visionText, { type: "textarea", wide: true, rows: 4 }),
       makeField("Why choose The Good Leaf Company?", "about.whyChoose", about.whyChoose, { type: "textarea", wide: true, rows: 4 }),
-      makeField("Team introduction", "about.teamIntroduction", about.teamIntroduction, { type: "textarea", wide: true, rows: 3 })
+      makeField("Team introduction", "team.introduction", team.introduction, { type: "textarea", wide: true, rows: 3 })
     ];
     companyContainer.append(makeFormCard("Company information", companyFields, (form) => {
-      ["introduction", "story", "missionTitle", "missionText", "visionTitle", "visionText", "whyChoose", "teamIntroduction"].forEach((key) => {
+      ["introduction", "story", "missionTitle", "missionText", "visionTitle", "visionText", "whyChoose"].forEach((key) => {
         about[key] = form.get(`about.${key}`).trim();
       });
+      team.introduction = form.get("team.introduction").trim();
       saveDraft();
       renderBrandForm();
     }));
@@ -227,7 +276,7 @@
 
   function renderTeamEditor() {
     const container = $("#team-editor");
-    const members = data.about.team;
+    const members = data.team.members;
     container.replaceChildren();
     const layout = el("div", { className: "editor-layout" });
     const list = el("div", { className: "item-list", ariaLabel: "Team member list" });
@@ -846,7 +895,7 @@
         activeItems.goods = data.goods.length;
         renderGoods();
       } else if (kind === "team") {
-        activeItems.team = data.about.team.length;
+        activeItems.team = data.team.members.length;
         renderTeamEditor();
       }
       return;
@@ -881,8 +930,9 @@
       const extension = file.name.split(".").pop().toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
       const path = `images/${slugify(basename)}-${Date.now()}.${extension}`;
       pendingUploads.set(path, base64);
+      pendingUploadPreviews.set(path, URL.createObjectURL(file));
       pathField.value = path;
-      preview.src = URL.createObjectURL(file);
+      pathField.dispatchEvent(new Event("input", { bubbles: true }));
       preview.hidden = false;
       setStatus(globalStatus, `Image staged as ${path}. Save the item, then publish to upload it.`);
     } catch (error) {
@@ -920,5 +970,28 @@
     setStatus(globalStatus, "Passcode updated for this browser.");
   });
 
-  document.addEventListener("DOMContentLoaded", showGate);
+  async function loadInitialBrandLogo() {
+    try {
+      const savedDraft = localStorage.getItem(DRAFT_KEY);
+      let brand = savedDraft ? JSON.parse(savedDraft).brand : null;
+      if (!brand) {
+        const response = await fetch(`./data.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!response.ok) throw new Error(`data.json returned HTTP ${response.status}.`);
+        brand = (await response.json()).brand;
+      }
+      if (!brand) throw new Error("data.json is missing brand information.");
+      renderAdminBrandLogo(brand.logoImage, brand.logoMark);
+    } catch (error) {
+      setStatus(loginStatus, `Could not load the brand logo: ${error.message}`, true);
+    }
+  }
+
+  window.addEventListener("beforeunload", () => {
+    pendingUploadPreviews.forEach((previewUrl) => URL.revokeObjectURL(previewUrl));
+  });
+
+  document.addEventListener("DOMContentLoaded", () => {
+    showGate();
+    loadInitialBrandLogo();
+  });
 })();

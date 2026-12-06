@@ -24,8 +24,9 @@ button { font: inherit; }
 .site-header { position: sticky; z-index: 20; top: 0; border-bottom: 1px solid rgb(45 90 39 / 7%); background: rgb(250 249 246 / 86%); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
 .navbar { min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .brand { display: inline-flex; align-items: center; gap: 9px; flex: 0 0 auto; }
-.brand-mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--green); color: white; font-family: var(--display); font-size: 23px; font-weight: 600; line-height: 1; }
+.brand-mark { display: grid; place-items: center; width: 34px; height: 34px; overflow: hidden; border-radius: 50%; background: var(--green); color: white; font-family: var(--display); font-size: 23px; font-weight: 600; line-height: 1; }
 .brand-mark span { color: #efc792; }
+.brand-mark img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
 .brand-name { font-family: var(--display); font-size: 19px; font-weight: 600; letter-spacing: 0; }
 .brand-name i { color: var(--tan); font-size: .82em; }
 .nav-links { display: flex; align-items: center; gap: clamp(18px, 3vw, 36px); }
@@ -146,7 +147,7 @@ h2 { margin-bottom: 0; font-size: clamp(39px, 5.2vw, 58px); line-height: 1.06; }
 .team-member-lead { width: min(390px, 100%); min-height: 130px; border-color: var(--tan); box-shadow: 0 8px 24px #2233270b; }
 .team-avatar { display: grid; flex: 0 0 58px; place-items: center; width: 58px; height: 58px; overflow: hidden; border: 2px solid #ead3b4; border-radius: 50%; background: var(--green); color: var(--paper); }
 .team-member-lead .team-avatar { flex-basis: 70px; width: 70px; height: 70px; }
-.team-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.team-avatar img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
 .team-initials { font-family: var(--display); font-size: 21px; font-weight: 600; letter-spacing: .5px; }
 .team-member-details { min-width: 0; }
 .team-lead-label { display: block; margin-bottom: 5px; color: #9d6f3f; font-size: 8px; font-weight: 800; letter-spacing: .8px; text-transform: uppercase; }
