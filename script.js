@@ -2,7 +2,7 @@ const filterButtons = document.querySelectorAll(".products-section .filter-butto
 const menuToggle = document.querySelector(".menu-toggle");
 const navLinks = document.querySelector(".nav-links");
 const dialog = document.querySelector(".quick-view-dialog");
-const dialogImage = dialog.querySelector(".dialog-image img");
+const dialogImage = dialog.querySelector(".dialog-image > img");
 const dialogTitle = dialog.querySelector("#dialog-title");
 const dialogDescription = dialog.querySelector(".dialog-description");
 const dialogPrice = dialog.querySelector(".dialog-price");
@@ -481,13 +481,17 @@ function renderProductCard(product) {
   card.dataset.name = product.name;
   card.dataset.price = product.price;
   card.dataset.description = product.description;
-  card.dataset.image = product.image;
+  const gallery = productGalleryImages(product);
+  card.dataset.gallery = JSON.stringify(gallery);
   const productImage = createElement("div", `product-image ${product.imageClass}`);
   const badge = createElement("span", `product-badge ${product.badgeClass}`.trim(), product.badge);
   const image = createElement("img");
   setImageSource(image, product.image, product.imageAlt, product.imageFallback);
   image.loading = "lazy";
   productImage.append(badge, image);
+  if (gallery.length > 1) {
+    productImage.append(createElement("span", "product-photo-count", `${gallery.length} photos`));
+  }
 
   const info = createElement("div", "product-info");
   const titleRow = createElement("div", "product-title-row");
@@ -506,6 +510,76 @@ function renderProductCard(product) {
   info.append(titleRow, excerpt, quickView);
   card.append(productImage, info);
   return card;
+}
+
+function productGalleryImages(product) {
+  const sources = [product.image, product.secondImage, ...(Array.isArray(product.images) ? product.images : [])];
+  const seen = new Set();
+  return sources
+    .filter((source) => typeof source === "string" && source.trim())
+    .map((source) => source.trim())
+    .filter((source) => {
+      if (seen.has(source)) return false;
+      seen.add(source);
+      return true;
+    })
+    .map((source, index) => ({
+      src: source,
+      alt: index === 0 ? product.imageAlt || product.name : product.secondImageAlt || product.imageAlt || product.name,
+      fallback: index === 0 ? product.imageFallback : product.secondImageFallback || ""
+    }));
+}
+
+function renderQuickViewGallery(gallery) {
+  const existingControls = dialog.querySelector(".dialog-gallery-controls");
+  if (existingControls) existingControls.remove();
+  const images = Array.isArray(gallery) ? gallery : [];
+  if (!images.length) {
+    dialogImage.removeAttribute("src");
+    dialogImage.alt = "";
+    return;
+  }
+
+  let controls = null;
+  const showImage = (index) => {
+    const image = images[index];
+    setImageSource(dialogImage, image.src, image.alt, image.fallback);
+    bindImageFallbacks();
+    if (controls) {
+      controls.querySelectorAll("button").forEach((button, buttonIndex) => {
+        button.setAttribute("aria-pressed", String(buttonIndex === index));
+      });
+    }
+  };
+  if (images.length > 1) {
+    controls = createElement("div", "dialog-gallery-controls");
+    controls.setAttribute("role", "group");
+    controls.setAttribute("aria-label", "Product photos");
+    images.forEach((image, index) => {
+      const thumbnailButton = createElement("button", "dialog-gallery-thumb");
+      thumbnailButton.type = "button";
+      thumbnailButton.setAttribute("aria-label", `Show photo ${index + 1} of ${images.length}`);
+      thumbnailButton.setAttribute("aria-pressed", "false");
+      const thumbnail = createElement("img");
+      thumbnail.alt = "";
+      thumbnail.loading = "lazy";
+      let usingFallback = false;
+      thumbnail.addEventListener("error", () => {
+        if (image.fallback && !usingFallback) {
+          usingFallback = true;
+          thumbnail.src = image.fallback;
+        } else {
+          thumbnailButton.hidden = true;
+        }
+      });
+      thumbnail.src = image.src;
+      thumbnailButton.append(thumbnail);
+      thumbnailButton.addEventListener("click", () => showImage(index));
+      controls.append(thumbnailButton);
+    });
+    dialog.querySelector(".dialog-image").append(controls);
+  }
+  showImage(0);
 }
 
 function renderProducts(goods) {
@@ -807,13 +881,20 @@ document.addEventListener("click", (event) => {
   const button = event.target.closest(".quick-view");
   if (!button) return;
   const card = button.closest(".product-card");
-  const image = card.querySelector(".product-image img");
 
   dialogTitle.textContent = card.dataset.name;
   dialogDescription.textContent = card.dataset.description;
   dialogPrice.textContent = card.dataset.price;
-  setImageSource(dialogImage, image.currentSrc || image.src, image.alt, image.dataset.fallback);
-  bindImageFallbacks();
+  const gallery = JSON.parse(card.dataset.gallery || "[]");
+  if (!gallery.length) {
+    const image = card.querySelector(".product-image img");
+    gallery.push({
+      src: image.currentSrc || image.src,
+      alt: image.alt,
+      fallback: image.dataset.fallback || ""
+    });
+  }
+  renderQuickViewGallery(gallery);
   dialog.showModal();
   document.body.classList.add("dialog-open");
 });

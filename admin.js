@@ -584,6 +584,7 @@
       makeField("Image fallback URL", "imageFallback", product.imageFallback, { wide: true })
     ];
     fields.push(makeImageField("Product image", "image", product.image, { alt: product.imageAlt }));
+    fields.push(makeImageField("Second product photo (optional)", "secondImage", product.secondImage, { alt: product.secondImageAlt || product.imageAlt }));
     return fields;
   }
 
@@ -603,8 +604,10 @@
         storage: form.get("storage").trim(),
         excerpt: form.get("excerpt").trim(),
         image: form.get("image").trim(),
+        secondImage: form.get("secondImage").trim(),
         imageFallback: form.get("imageFallback").trim(),
         imageAlt: form.get("imageAlt").trim(),
+        secondImageAlt: product.secondImageAlt || "",
         badgeClass: product.badgeClass || "",
         imageClass: product.imageClass || ""
       };

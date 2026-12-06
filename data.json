@@ -185,8 +185,10 @@
       "badgeClass": "badge-tan",
       "imageClass": "image-green",
       "image": "images/malunggay-cup.jpg",
+      "secondImage": "images/malunggay-ice-cream-poster.jpeg",
       "imageFallback": "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=900&q=85",
       "imageAlt": "A serving of Malunggay Ice Cream",
+      "secondImageAlt": "Green promotional poster for Malunggay Ice Cream, 5 oz for 25 pesos",
       "ingredients": "Fresh malunggay, milk, sugar, cream, kremdensada, evaporated milk, natural flavor",
       "storage": "Keep frozen at -18°C or below"
     }
