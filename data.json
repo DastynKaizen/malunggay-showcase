@@ -123,8 +123,8 @@
     },
     {
       "id": "radio-advertisement",
-      "category": "launches",
-      "categoryLabel": "Product Launches",
+      "category": "events",
+      "categoryLabel": "Company Events",
       "date": "December 6, 2026",
       "dateTime": "2026-12-06",
       "title": "Our Radio Advertisement",
