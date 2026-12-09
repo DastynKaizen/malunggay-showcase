@@ -4,13 +4,13 @@
     "logoMark": "g",
     "logoImage": "images/945308960-1161650463454427-1959488065744489665-n-1796570329131.png",
     "tagline": "Sustansya ng Malunggay, Sarap ng Ice Cream!",
-    "facebookUrl": "https://www.facebook.com/ryle.mabitad",
+    "facebookUrl": "https://www.facebook.com/profile.php?id=61587491836593",
     "browserTitle": "The Good Leaf Company | Malunggay Ice Cream",
-    "description": "The Good Leaf Company brings nutrition and sweetness together with affordable Malunggay Ice Cream.",
+    "description": "The Good Leaf Company makes student-led Malunggay Ice Cream in Maramag, Bukidnon: nutrition and sweetness together for ₱25 per 5 oz cup.",
     "openGraphTitle": "The Good Leaf Company | Malunggay Ice Cream",
     "openGraphDescription": "Sustansya ng Malunggay, Sarap ng Ice Cream! Bringing nutrition and sweetness together, one scoop at a time.",
-    "openGraphImage": "images/company-latest-story.jpg",
-    "openGraphUrl": "https://www.facebook.com/ryle.mabitad",
+    "openGraphImage": "images/good-leaf-source-5.jpeg",
+    "openGraphUrl": "https://www.facebook.com/profile.php?id=61587491836593",
     "location": {
       "title": "Pickup & meetup",
       "area": "CMU and College Park",
@@ -25,7 +25,7 @@
     },
     "contact": {
       "title": "Say hello",
-      "phone": "09658122623",
+      "phone": "0965 812 2623",
       "phoneDisplay": "0965 812 2623",
       "phoneUrl": "tel:+639658122623",
       "note": "Call or text 0965 812 2623 for orders and questions."
@@ -42,22 +42,22 @@
     "footerSignoff": "Nutrition and sweetness, one scoop at a time."
   },
   "hero": {
-    "eyebrow": "A student-led food innovation",
+    "eyebrow": "A student-led food innovation from Maramag",
     "titleLines": [
       "Sustansya ng Malunggay,",
       "Sarap ng Ice Cream!"
     ],
     "titleEmphasis": "Sarap ng Ice Cream!",
-    "description": "Sustansya ng Malunggay, Sarap ng Ice Cream! Bringing nutrition and sweetness together, one scoop at a time.",
+    "description": "Bringing nutrition and sweetness together, one scoop at a time.",
     "featuredStoryId": "introduction",
     "featuredStoryLabel": "Meet The Good Leaf Company",
     "featuredDate": "December 6, 2026",
     "featuredDateTime": "2026-12-06",
     "storyButton": "Read Full Story",
     "goodsButton": "Explore our goods",
-    "note": "Sarap na, affordable pa!",
-    "image": "images/945579179-1897904127868202-5224649098470975555-n-1796571439842.png",
-    "imageFallback": "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=1400&q=88",
+    "note": "Locally made in Maramag, Bukidnon",
+    "image": "images/good-leaf-source-5.jpeg",
+    "imageFallback": "",
     "imageAlt": "A freshly scooped serving of Malunggay Ice Cream",
     "caption": "Small batch, big-hearted",
     "stickerTop": "our",
@@ -73,11 +73,11 @@
       "title": "Welcome to The Good Leaf Company",
       "excerpt": "A student-led business bringing nutrition and sweetness together in an affordable Malunggay Ice Cream.",
       "ariaLabel": "Read the introduction to The Good Leaf Company",
-      "image": "images/company-latest-story.jpg",
-      "imageFallback": "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=900&q=85",
+      "image": "images/narrative-photo-03.jpeg",
+      "imageFallback": "",
       "imageAlt": "A serving of Malunggay Ice Cream",
       "copy": [
-        "Welcome to The Good Leaf Company, where nutrition meets sweetness! We believe healthy ingredients can also create delicious and enjoyable treats.",
+        "Welcome to The Good Leaf Company, a student-led team bringing nutrition and sweetness together with Malunggay Ice Cream.",
         "Our featured product, Malunggay Ice Cream, combines nutritious malunggay with the creamy and refreshing taste of a favorite dessert. At only ₱25.00, it is a simple, affordable way to enjoy something new.",
         "Sustansya ng Malunggay, Sarap ng Ice Cream! Because healthy choices can be delicious too!"
       ],
@@ -92,12 +92,12 @@
       "title": "Meet The Good Leaf Company team",
       "excerpt": "A student-led team working together to bring Malunggay Ice Cream from preparation to pickup.",
       "ariaLabel": "Read about The Good Leaf Company organizational structure",
-      "image": "images/organizational-structure.jpg",
-      "imageFallback": "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=85",
-      "imageAlt": "A student team working together",
+      "image": "images/good-leaf-source-4.png",
+      "imageFallback": "",
+      "imageAlt": "The Good Leaf Company organizational chart and team portraits",
       "copy": [
         "The Good Leaf Company believes teamwork, cooperation, and proper management are important in running a successful business. Each member has a specific role to help the business run smoothly, from product preparation to marketing and customer service.",
-        "Mabitad, Ryle — Production Manager; Ruba, Emailed/Emailyn — Financial Manager; Paculanan, Michaela — Marketing Manager; Bellita, Jeah Mae — Sales Manager; Flores, Jamaica — Budgeting; Frias, Charisse — Social Media Coordination; Ornopia, Venz — Logistic Manager.",
+        "Ryle Mabitad — Production Manager; Emailyn Ruba — Financial Manager; Michaela Paculanan — Marketing Manager; Jeah Mae Bellita — Sales Manager; Jamaica Flores — Budgeting; Charisse Frias — Social Media Coordination; Venz Ornopia — Logistic Manager.",
         "Through collaboration and shared commitment, we work together to provide quality and affordable Malunggay Ice Cream."
       ],
       "videoUrl": ""
@@ -111,9 +111,9 @@
       "title": "Our TV Advertisement",
       "excerpt": "Bringing the goodness of Malunggay to your screen with a creative, affordable frozen treat.",
       "ariaLabel": "Read about The Good Leaf Company TV advertisement",
-      "image": "images/tv-advertisement.jpg",
-      "imageFallback": "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=900&q=85",
-      "imageAlt": "A screen ready to show a product advertisement",
+      "image": "images/good-leaf-source-6.jpeg",
+      "imageFallback": "",
+      "imageAlt": "Green promotional poster for Malunggay Ice Cream",
       "copy": [
         "To introduce our product to a wider audience, The Good Leaf Company created a television advertisement showcasing the uniqueness, deliciousness, and affordability of our Malunggay Ice Cream.",
         "The advertisement highlights the product's appearance, ingredients, and special qualities. Its promotional message shares our tagline, “Sustansya ng Malunggay, Sarap ng Ice Cream!”, reminding everyone that enjoying a sweet treat can also be a creative way to appreciate nutritious ingredients.",
@@ -130,9 +130,9 @@
       "title": "Our Radio Advertisement",
       "excerpt": "An entertaining audio message sharing the unique concept, affordability, and delicious taste of our ice cream.",
       "ariaLabel": "Read about The Good Leaf Company radio advertisement",
-      "image": "images/radio-advertisement.jpg",
-      "imageFallback": "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=900&q=85",
-      "imageAlt": "A microphone in a recording studio",
+      "image": "images/narrative-photo-01.jpeg",
+      "imageFallback": "",
+      "imageAlt": "A team member preparing a serving of Malunggay Ice Cream",
       "copy": [
         "Aside from our television advertisement, The Good Leaf Company also produced a radio advertisement to promote Malunggay Ice Cream through audio broadcasting.",
         "Our radio advertisement uses an entertaining and persuasive approach. Through spoken messages, catchy lines, and an engaging presentation, we highlight our product's unique concept, affordability, and delicious taste.",
@@ -142,15 +142,15 @@
     }
   ],
   "media": {
-    "eyebrow": "Meet the product and hear our story",
-    "title": "Our advertisements.",
-    "titlePrefix": "Our ",
-    "titleEmphasis": "advertisements.",
-    "description": "Watch our TV and radio advertisements. Paste YouTube, Facebook, or MP4 links in the admin editor when the videos are ready.",
+    "eyebrow": "A little picture, a little sound",
+    "title": "Our ads tell the story, too.",
+    "titlePrefix": "Our ads tell ",
+    "titleEmphasis": "the story, too.",
+    "description": "Meet our Malunggay Ice Cream through the TV and radio advertisements created by our student team.",
     "featuredId": "tv-advertisement-video",
     "featuredEyebrow": "TV Advertisement",
-    "featuredHeadline": "Bringing the goodness of Malunggay to your screen.",
-    "featuredDescription": "See how our advertisement introduces the unique, delicious, and affordable Malunggay Ice Cream.",
+    "featuredHeadline": "Bringing the goodness of malunggay to your screen.",
+    "featuredDescription": "See how our student team presents the unique, delicious, and affordable Malunggay Ice Cream.",
     "videos": [
       {
         "id": "tv-advertisement-video",
@@ -159,10 +159,10 @@
         "type": "TV Advertisement",
         "duration": "Promotional video",
         "ariaLabel": "Play The Good Leaf Company TV advertisement",
-        "image": "images/tv-advertisement.jpg",
-        "imageFallback": "https://drive.google.com/file/d/1Lms-wlEWofQEy83HtS76Cm0Xhzm556Ji/view",
-        "imageAlt": "A screen ready to show a product advertisement",
-        "videoUrl": "https://drive.google.com/file/d/1Lms-wlEWofQEy83HtS76Cm0Xhzm556Ji/view"
+        "image": "images/good-leaf-source-6.jpeg",
+        "imageFallback": "",
+        "imageAlt": "Green promotional poster for Malunggay Ice Cream",
+        "videoUrl": "https://drive.google.com/file/d/1Lms-wlEWofQEy83HtS76Cm0Xhzm556Ji/preview"
       },
       {
         "id": "radio-advertisement-audio",
@@ -171,9 +171,9 @@
         "type": "Radio Advertisement",
         "duration": "Audio advertisement",
         "ariaLabel": "Play The Good Leaf Company radio advertisement",
-        "image": "images/radio-advertisement.jpg",
-        "imageFallback": "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=900&q=85",
-        "imageAlt": "A microphone in a recording studio",
+        "image": "images/narrative-photo-01.jpeg",
+        "imageFallback": "",
+        "imageAlt": "A team member preparing a serving of Malunggay Ice Cream",
         "videoUrl": ""
       }
     ]
@@ -190,48 +190,59 @@
       "badge": "Affordable",
       "badgeClass": "badge-tan",
       "imageClass": "image-green",
-      "image": "images/945579179-1897904127868202-5224649098470975555-n-1796570581197.png",
-      "imageFallback": "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=900&q=85",
-      "imageAlt": "A serving of Malunggay Ice Cream",
-      "ingredients": "Fresh malunggay, milk, sugar, cream, kremdensada, evaporated milk, natural flavor",
+      "image": "images/good-leaf-source-5.jpeg",
+      "imageFallback": "",
+      "imageAlt": "Malunggay Ice Cream in a five-ounce cup",
+      "secondImage": "images/good-leaf-source-6.jpeg",
+      "secondImageAlt": "Green promotional poster for Malunggay Ice Cream, ₱25 for 5 oz",
+      "ingredients": "Fresh malunggay leaves, milk, sugar, cream, kremdensada, evaporated milk, all-natural flavor",
+      "ingredientsHighlights": [
+        "Fresh Malunggay Leaves",
+        "Milk",
+        "Sugar",
+        "Cream",
+        "Kremdensada / Evaporated Milk",
+        "All-Natural Flavor",
+        "₱25 Affordable Price"
+      ],
       "storage": "Keep frozen at -18°C or below",
       "id": "malunggay-ice-cream-5-oz"
     }
   ],
   "about": {
-    "eyebrow": "A student-led food innovation",
+    "eyebrow": "About Us · A student-led food innovation",
     "titleLines": [
       "Nutrition meets",
       "sweetness."
     ],
     "titlePrefix": "",
     "titleEmphasis": "sweetness.",
-    "introduction": "Welcome to The Good Leaf Company, where nutrition meets sweetness! We believe healthy ingredients can also create delicious and enjoyable treats. Our Malunggay Ice Cream combines nutritious malunggay with the creamy, refreshing taste of a favorite dessert. With its delicious flavor, creamy texture, and affordable price, it is a simple yet exciting way to enjoy a different kind of ice cream. Because healthy choices can be delicious too!",
-    "story": "The Good Leaf Company is a student-led business that aims to introduce creative and innovative food products using nutritious and locally available ingredients. Our Malunggay Ice Cream transforms familiar malunggay leaves into a unique, creamy, and delicious dessert. We believe healthy ingredients can be enjoyed in exciting and satisfying ways. As a growing student business, we value creativity, teamwork, affordability, product quality, and customer satisfaction.",
+    "introduction": "The Good Leaf Company brings the goodness of malunggay to a creamy, affordable treat made for our community. Our 5 oz Malunggay Ice Cream is ₱25—a little local goodness, ready for your next sweet moment.",
+    "story": "We are a student-led team turning a familiar local ingredient into a new kind of sweet treat. Each cup is a little lesson in creativity, teamwork, and making good food more accessible. We value affordability, product quality, and customer satisfaction, and we keep learning from every person who tries a scoop.",
     "missionTitle": "Our Mission",
-    "missionText": "Our mission is to provide delicious, affordable, and innovative food products using nutritious and locally available ingredients. We aim to promote creativity in food preparation while encouraging people to appreciate the goodness of malunggay through enjoyable and satisfying products.",
+    "missionText": "To offer delicious, affordable food innovations using nutritious, locally available ingredients—and invite more people to enjoy the goodness of malunggay through satisfying products.",
     "visionTitle": "Our Vision",
-    "visionText": "Our vision is to become a recognized and trusted student-led food business known for its unique and nutritious food innovations. We aspire to inspire more people to appreciate locally available ingredients and discover that nutrition and deliciousness can go together.",
-    "whyChoose": "We are more than just an ordinary ice cream business. We bring creativity and nutrition together in one affordable product. Our Malunggay Ice Cream represents our commitment to innovation, teamwork, and providing customers with something different to enjoy. By choosing our product, you are supporting a student-led business that believes in turning simple ingredients into something special.",
+    "visionText": "To grow into a recognized and trusted student-led food business that inspires people to appreciate locally available ingredients and discover how nutrition and deliciousness can go together.",
+    "whyChoose": "We bring creativity and nutrition together in one affordable product. Every scoop reflects our student team's commitment to teamwork, thoughtful product quality, and a treat our community can enjoy.",
     "linkLabel": "Come say hello",
     "highlights": [
       {
         "icon": "✳",
         "iconClass": "icon-sprout",
-        "title": "Unique flavor",
-        "description": "Experience a creative twist on traditional ice cream."
+        "title": "Creativity and teamwork",
+        "description": "Student ideas and shared effort turn a familiar local ingredient into something new."
       },
       {
         "icon": "❋",
         "iconClass": "icon-leaf",
-        "title": "Nutritious ingredient",
-        "description": "Made with malunggay, a plant known for its nutritional value."
+        "title": "Affordable, quality product",
+        "description": "We aim to make a carefully prepared, satisfying 5 oz cup accessible for ₱25."
       },
       {
         "icon": "⌂",
         "iconClass": "icon-home",
-        "title": "Student-made and affordable",
-        "description": "A student-made innovation that brings nutrition and sweetness together for only ₱25."
+        "title": "Customer satisfaction",
+        "description": "We listen to feedback and keep improving a product our community can enjoy."
       }
     ]
   },
@@ -242,37 +253,61 @@
         "name": "Ryle Mabitad",
         "role": "Production Manager",
         "isLead": true,
-        "photo": ""
+        "photo": "images/team-ryle-mabitad.jpeg"
       },
       {
         "name": "Emailyn Ruba",
         "role": "Financial Manager",
-        "photo": ""
+        "photo": "images/team-emailyn-ruba.jpeg"
       },
       {
         "name": "Michaela Paculanan",
         "role": "Marketing Manager",
-        "photo": ""
+        "photo": "images/team-michaela-paculanan.jpeg"
       },
       {
         "name": "Jeah Mae Bellita",
         "role": "Sales Manager",
-        "photo": ""
+        "photo": "images/team-jeah-mae-bellita.jpeg"
       },
       {
         "name": "Jamaica Flores",
         "role": "Budgeting",
-        "photo": ""
+        "photo": "images/team-jamaica-flores.jpeg"
       },
       {
         "name": "Charisse Frias",
         "role": "Social Media Coordination",
-        "photo": ""
+        "photo": "images/team-charisse-frias.jpeg"
       },
       {
         "name": "Venz Ornopia",
         "role": "Logistic Manager",
-        "photo": ""
+        "photo": "images/team-venz-ornopia.jpeg"
+      }
+    ]
+  },
+  "survey": {
+    "title": "A first taste, and a lot to learn.",
+    "summary": "We gathered feedback on the taste, texture, aroma, appearance, packaging, price, and overall experience of our Malunggay Ice Cream.",
+    "locations": "We shared the prototype with 30 respondents from Purok 3, Poblacion and Purok 6, Catumbalon in Valencia City, Bukidnon. People praised its taste, balanced sweetness, creamy texture, aroma, and appearance. Every respondent said they would recommend it.",
+    "respondents": 30,
+    "wouldRecommend": 30,
+    "photos": [
+      {
+        "image": "images/narrative-photo-02.jpeg",
+        "alt": "A community member tasting Malunggay Ice Cream during the survey",
+        "caption": "A first taste, shared locally."
+      },
+      {
+        "image": "images/narrative-photo-05.jpeg",
+        "alt": "A respondent sampling Malunggay Ice Cream",
+        "caption": "Thirty voices helped shape the story."
+      },
+      {
+        "image": "images/narrative-photo-04.jpeg",
+        "alt": "The team mixing the ice cream during preparation",
+        "caption": "From preparation to tasting day."
       }
     ]
   }

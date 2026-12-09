@@ -440,6 +440,7 @@
   function normalizeVideoSource(rawUrl = "") {
     const trimmed = rawUrl.trim();
     if (!trimmed) return { kind: "none", src: "" };
+    if (/\.(mp3|m4a|aac|wav|oga)(\?|#|$)/i.test(trimmed)) return { kind: "audio", src: trimmed };
     if (/\.(mp4|webm|ogg)(\?|#|$)/i.test(trimmed)) return { kind: "video", src: trimmed };
     if (/youtube\.com\/embed\/|facebook\.com\/plugins\/video\.php/i.test(trimmed)) return { kind: "iframe", src: trimmed };
     try {
@@ -479,6 +480,10 @@
       const video = el("video", { controls: true, playsInline: true, preload: "metadata" });
       video.src = info.src;
       preview.append(video);
+    } else if (info.kind === "audio") {
+      const audio = el("audio", { controls: true, preload: "metadata" });
+      audio.src = info.src;
+      preview.append(audio);
     } else if (info.kind === "iframe") {
       const frame = el("iframe", { title: titleField.value || "Video preview", loading: "lazy", allowFullscreen: true, referrerPolicy: "strict-origin-when-cross-origin" });
       frame.src = info.src;
@@ -486,8 +491,8 @@
       preview.append(frame);
     } else {
       preview.append(el("div", { className: "embed-empty" }, info.kind === "fallback"
-        ? "This link cannot be embedded here. It will still be saved; try a YouTube, Facebook, Google Drive /preview, or MP4 URL."
-        : "Paste a YouTube, Facebook video, Google Drive /preview, or MP4 URL to preview it."));
+        ? "This link cannot be embedded here. It will still be saved; try YouTube, Facebook, Google Drive /preview, MP4, or audio links."
+        : "Paste a YouTube, Facebook, Google Drive /preview, MP4, or audio link to preview it."));
     }
   }
 
@@ -500,7 +505,7 @@
       makeField("Accessible play label", "ariaLabel", video.ariaLabel),
       makeField("Image alt text", "imageAlt", video.imageAlt, { wide: true }),
       makeField("Cover image fallback URL", "imageFallback", video.imageFallback, { wide: true }),
-      makeField("Video URL (YouTube, Facebook, Google Drive /preview, or MP4)", "videoUrl", video.videoUrl, { wide: true })
+      makeField("Video/audio URL (YouTube, Facebook, Google Drive /preview, MP4, or audio file)", "videoUrl", video.videoUrl, { wide: true })
     ];
     fields.unshift(makeField("Video ID", "id", video.id || "", { help: "Keep it short and unique." }));
     fields.push(makeImageField("Cover image", "image", video.image, { alt: video.imageAlt }));
@@ -511,7 +516,7 @@
     featuredWrap.append(featured);
     fields.push(featuredWrap);
     const previewWrap = el("div", { className: "field wide" });
-    previewWrap.append(el("label", {}, "Live video preview"));
+    previewWrap.append(el("label", {}, "Live video/audio preview"));
     const preview = el("div", { className: "embed-preview" });
     const input = fields.find((field) => field.control && field.control.name === "videoUrl").control;
     const titleInput = fields.find((field) => field.control && field.control.name === "title").control;
