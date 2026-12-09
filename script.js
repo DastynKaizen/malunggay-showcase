@@ -607,7 +607,7 @@
       document.createTextNode(media.titlePrefix || "Our ads tell "),
       makeElement("em", "", media.titleEmphasis || "the story, too.")
     );
-    $("#ads-description").textContent = media.description || "";
+    $("#ads-description").textContent = media.description || "Meet our Malunggay Ice Cream through a visual story and a catchy radio spot.";
     const grid = $("#ads-grid");
     const assignedCampaignAnchors = new Set();
     grid.replaceChildren(...media.videos.map((item) => {

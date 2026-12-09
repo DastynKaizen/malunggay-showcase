@@ -132,7 +132,7 @@
       "ariaLabel": "Read about The Good Leaf Company radio advertisement",
       "image": "images/945579179-1897904127868202-5224649098470975555-n-1796829976356.png",
       "imageFallback": "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=900&q=85",
-      "imageAlt": "A microphone in a recording studio",
+      "imageAlt": "A Malunggay Ice Cream promotional image accompanying the Radio Advertisement story",
       "copy": [
         "Aside from our television advertisement, The Good Leaf Company also produced a radio advertisement to promote Malunggay Ice Cream through audio broadcasting.",
         "Our radio advertisement uses an entertaining and persuasive approach. Through spoken messages, catchy lines, and an engaging presentation, we highlight our product's unique concept, affordability, and delicious taste.",
@@ -146,11 +146,11 @@
     "title": "Our advertisements.",
     "titlePrefix": "Our ",
     "titleEmphasis": "advertisements.",
-    "description": "Watch our TV and radio advertisements. Paste YouTube, Facebook, or MP4 links in the admin editor when the videos are ready.",
+    "description": "Meet our Malunggay Ice Cream through a visual story and a catchy radio spot.",
     "featuredId": "radio-advertisement-audio",
-    "featuredEyebrow": "TV Advertisement",
-    "featuredHeadline": "Bringing the goodness of Malunggay to your screen.",
-    "featuredDescription": "See how our advertisement introduces the unique, delicious, and affordable Malunggay Ice Cream.",
+    "featuredEyebrow": "Listen to our Radio Advertisement",
+    "featuredHeadline": "Hearing the goodness of Malunggay.",
+    "featuredDescription": "Listen to our radio spot sharing the nutrition, taste, and affordability of Malunggay Ice Cream.",
     "videos": [
       {
         "id": "tv-advertisement-video",
@@ -159,8 +159,8 @@
         "type": "TV Advertisement",
         "duration": "Promotional video",
         "ariaLabel": "Play The Good Leaf Company TV advertisement",
-        "image": "images/tv-advertisement.jpg",
-        "imageFallback": "https://drive.google.com/file/d/1Lms-wlEWofQEy83HtS76Cm0Xhzm556Ji/view",
+        "image": "images/good-leaf-source-6.jpeg",
+        "imageFallback": "images/malunggay-ice-cream-poster.jpeg",
         "imageAlt": "A screen ready to show a product advertisement",
         "videoUrl": "https://drive.google.com/file/d/1Lms-wlEWofQEy83HtS76Cm0Xhzm556Ji/view?usp=drivesdk"
       },
@@ -171,9 +171,9 @@
         "type": "Radio Advertisement",
         "duration": "Audio advertisement",
         "ariaLabel": "Play The Good Leaf Company radio advertisement",
-        "image": "images/radio-advertisement.jpg",
+        "image": "images/narrative-photo-01.jpeg",
         "imageFallback": "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=900&q=85",
-        "imageAlt": "A microphone in a recording studio",
+        "imageAlt": "A behind-the-scenes image for The Good Leaf Company's Radio Advertisement",
         "videoUrl": "https://drive.google.com/file/d/13-Tt_QGQdASf-UwE47m9n8Z3fFLtEFTd/view?usp=drivesdk"
       }
     ]
