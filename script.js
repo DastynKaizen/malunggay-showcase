@@ -154,7 +154,7 @@
       "og:title": brand.openGraphTitle,
       "og:description": brand.openGraphDescription,
       "og:image": brand.openGraphImage,
-      "og:url": brand.openGraphUrl
+      "og:url": FACEBOOK_URL
     };
     Object.entries(metaValues).forEach(([property, value]) => {
       const meta = $(`meta[property="${property}"]`);
@@ -167,9 +167,9 @@
       setImage(image, brand.logoImage, "");
     });
     $$('a[data-facebook-cta], a[href*="facebook.com"]').forEach((link) => {
-      link.href = brand.facebookUrl || FACEBOOK_URL;
+      link.href = FACEBOOK_URL;
       link.target = "_blank";
-      link.rel = "noreferrer";
+      link.rel = "noopener noreferrer";
     });
     $$("a[data-phone]").forEach((link) => {
       link.href = brand.contact.phoneUrl || "tel:+639658122623";
@@ -333,7 +333,7 @@
           link.href = action.href;
           if (action.href === FACEBOOK_URL) {
             link.target = "_blank";
-            link.rel = "noreferrer";
+            link.rel = "noopener noreferrer";
           }
           link.append(makeElement("span", "", action.href.startsWith("#") ? "↓" : "↗"));
           link.lastElementChild.setAttribute("aria-hidden", "true");
@@ -456,7 +456,9 @@
     );
     $(".body-copy", details).textContent = product.description;
     const orderLink = $(".button", details);
-    orderLink.href = brand.facebookUrl || FACEBOOK_URL;
+    orderLink.href = FACEBOOK_URL;
+    orderLink.target = "_blank";
+    orderLink.rel = "noopener noreferrer";
 
     const ingredients = Array.isArray(product.ingredientsHighlights) && product.ingredientsHighlights.length
       ? product.ingredientsHighlights
@@ -552,7 +554,7 @@
       const link = makeElement("a", "", "Open this media in a new tab ↗");
       link.href = url;
       link.target = "_blank";
-      link.rel = "noreferrer";
+      link.rel = "noopener noreferrer";
       mediaDialogNote.append(link);
     }
   }

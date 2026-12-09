@@ -4,6 +4,7 @@
   const PASSCODE_KEY = "dahon-admin-passcode";
   const DRAFT_KEY = "dahon-admin-draft";
   const SETTINGS_KEY = "dahon-admin-github";
+  const OFFICIAL_FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61587491836593";
   const IMAGE_LIMIT = 7 * 1024 * 1024;
   const CATEGORY_LABELS = {
     events: "Company Events",
@@ -70,6 +71,8 @@
       if (!data.brand || !data.hero || !data.media || !data.about || !Array.isArray(data.updates) || !Array.isArray(data.goods)) {
         throw new Error("data.json is missing expected content sections.");
       }
+      data.brand.facebookUrl = OFFICIAL_FACEBOOK_URL;
+      data.brand.openGraphUrl = OFFICIAL_FACEBOOK_URL;
       if (!data.team) data.team = {};
       if (!Array.isArray(data.team.members)) {
         if (Array.isArray(data.about.team)) data.team.members = data.about.team;
@@ -628,8 +631,15 @@
   function renderContactForm() {
     const container = $("#contact-form");
     container.replaceChildren();
+    const facebookField = makeField(
+      "Official Facebook page URL",
+      "facebookUrl",
+      OFFICIAL_FACEBOOK_URL,
+      { type: "url", wide: true, help: "The public site uses the official GOOD LEAF Company page for all Facebook buttons." }
+    );
+    facebookField.control.readOnly = true;
     const fields = [
-      makeField("Facebook page URL", "facebookUrl", data.brand.facebookUrl, { type: "url", wide: true }),
+      facebookField,
       makeField("Phone number", "phone", data.brand.contact.phone),
       makeField("Phone display format", "phoneDisplay", data.brand.contact.phoneDisplay),
       makeField("Phone link (tel:...)", "phoneUrl", data.brand.contact.phoneUrl),
@@ -654,7 +664,8 @@
     form.addEventListener("submit", (event) => {
       event.preventDefault();
       const values = new FormData(form);
-      data.brand.facebookUrl = values.get("facebookUrl").trim();
+      data.brand.facebookUrl = OFFICIAL_FACEBOOK_URL;
+      data.brand.openGraphUrl = OFFICIAL_FACEBOOK_URL;
       data.brand.contact.phone = values.get("phone").trim();
       data.brand.contact.phoneDisplay = values.get("phoneDisplay").trim();
       data.brand.contact.phoneUrl = values.get("phoneUrl").trim();
