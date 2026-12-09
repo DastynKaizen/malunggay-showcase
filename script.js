@@ -4,6 +4,37 @@
   const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61587491836593";
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+  const defaultSwot = {
+    eyebrow: "The Good Leaf Company",
+    title: "Strategic Outlook — SWOT Analysis",
+    subtitle: "A thoughtful look at how The Good Leaf Company evaluates its market position and finds room to grow.",
+    items: [
+      {
+        number: "01",
+        category: "Strengths",
+        title: "Unique Superfood Formulation",
+        description: "Core strength lies in infusing a delicious, creamy ice cream base with nutrient-rich Malunggay—offering a guilt-free indulgence that differentiates the brand from traditional ice cream and appeals to health-conscious consumers."
+      },
+      {
+        number: "02",
+        category: "Weaknesses",
+        title: "Flavor Balance & Consumer Education",
+        description: "Integrating an herbaceous green without compromising expected sweetness and creaminess requires precise formulation, alongside consumer education to shift perceptions away from savory vegetable dishes."
+      },
+      {
+        number: "03",
+        category: "Opportunities",
+        title: "Functional & Local Food Trends",
+        description: "Capitalize on the rising demand for functional, natural, plant-based, and locally sourced treats—with future potential to expand into complementary herbal infusions like Turmeric or Ginger."
+      },
+      {
+        number: "04",
+        category: "Threats",
+        title: "Saturated Market & Price Sensitivity",
+        description: "Competing against established frozen dessert brands, rapidly shifting consumer preferences, and budget-conscious trade-downs during tighter economic periods."
+      }
+    ]
+  };
   const menuToggle = $(".menu-toggle");
   const navLinks = $(".nav-links");
   const mediaDialog = $(".media-dialog");
@@ -156,6 +187,33 @@
       );
       return card;
     }));
+  }
+
+  function renderSwot(swot) {
+    const source = swot && typeof swot === "object" ? swot : {};
+    const textOrFallback = (value, fallback) => (
+      typeof value === "string" && value.trim() ? value.trim() : fallback
+    );
+    $("#swot-eyebrow").textContent = textOrFallback(source.eyebrow, defaultSwot.eyebrow);
+    $("#swot-title").textContent = textOrFallback(source.title, defaultSwot.title);
+    $("#swot-subtitle").textContent = textOrFallback(source.subtitle, defaultSwot.subtitle);
+
+    const sourceItems = Array.isArray(source.items) ? source.items : [];
+    const cards = defaultSwot.items.map((fallback, index) => {
+      const item = sourceItems[index] && typeof sourceItems[index] === "object" ? sourceItems[index] : {};
+      const card = makeElement("article", "swot-card reveal");
+      card.setAttribute("role", "listitem");
+      const number = makeElement("span", "swot-number", textOrFallback(item.number, fallback.number));
+      const copy = makeElement("div");
+      copy.append(
+        makeElement("p", "swot-category", `· ${textOrFallback(item.category, fallback.category)} —`),
+        makeElement("h3", "", textOrFallback(item.title, fallback.title)),
+        makeElement("p", "", textOrFallback(item.description, fallback.description))
+      );
+      card.append(number, copy);
+      return card;
+    });
+    $("#swot-cards").replaceChildren(...cards);
   }
 
   function renderTeam(team) {
@@ -424,6 +482,7 @@
     renderBrand(data);
     renderHero(data.hero);
     renderAbout(data.about);
+    renderSwot(data.swot);
     renderMoments(data.updates);
     renderTeam(data.team);
     renderProduct(data.goods[0], data.brand);

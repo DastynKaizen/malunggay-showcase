@@ -246,6 +246,37 @@
       }
     ]
   },
+  "swot": {
+    "eyebrow": "The Good Leaf Company",
+    "title": "Strategic Outlook — SWOT Analysis",
+    "subtitle": "A thoughtful look at how The Good Leaf Company evaluates its market position and finds room to grow.",
+    "items": [
+      {
+        "number": "01",
+        "category": "Strengths",
+        "title": "Unique Superfood Formulation",
+        "description": "Core strength lies in infusing a delicious, creamy ice cream base with nutrient-rich Malunggay—offering a guilt-free indulgence that differentiates the brand from traditional ice cream and appeals to health-conscious consumers."
+      },
+      {
+        "number": "02",
+        "category": "Weaknesses",
+        "title": "Flavor Balance & Consumer Education",
+        "description": "Integrating an herbaceous green without compromising expected sweetness and creaminess requires precise formulation, alongside consumer education to shift perceptions away from savory vegetable dishes."
+      },
+      {
+        "number": "03",
+        "category": "Opportunities",
+        "title": "Functional & Local Food Trends",
+        "description": "Capitalize on the rising demand for functional, natural, plant-based, and locally sourced treats—with future potential to expand into complementary herbal infusions like Turmeric or Ginger."
+      },
+      {
+        "number": "04",
+        "category": "Threats",
+        "title": "Saturated Market & Price Sensitivity",
+        "description": "Competing against established frozen dessert brands, rapidly shifting consumer preferences, and budget-conscious trade-downs during tighter economic periods."
+      }
+    ]
+  },
   "team": {
     "introduction": "The Good Leaf Company believes that teamwork, cooperation, and proper management are important in running a successful business. Our members share responsibilities across production, finance, marketing, sales, budgeting, social media, and logistics. Through collaboration and shared commitment, we work together to provide quality and affordable Malunggay Ice Cream.",
     "members": [

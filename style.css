@@ -111,6 +111,27 @@ h1 em, h2 em, h3 em { color: var(--green); font-weight: 500; }
 .vision-card .card-index { color: #9c7445; }
 .vision-card p { color: #667064; }
 
+.swot-section { background: #e9eddf; }
+.swot-layout { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); align-items: start; gap: clamp(42px, 7vw, 88px); }
+.swot-intro { position: sticky; top: 112px; align-self: start; padding-top: 12px; }
+.swot-intro .eyebrow { color: #2d5a27; }
+.swot-intro h2 { max-width: 470px; margin: 0 0 20px; color: #1d3124; font-size: clamp(40px, 4.4vw, 57px); line-height: 1.04; }
+.swot-subtitle { max-width: 390px; margin: 0; color: #687365; font-size: 13px; line-height: 1.85; }
+.swot-flourish { display: inline-block; margin-top: 28px; color: #d4a373; font-size: 43px; transform: rotate(12deg); }
+.swot-cards { position: relative; padding-bottom: 82px; }
+.swot-card { position: sticky; display: grid; grid-template-columns: 48px minmax(0, 1fr); align-items: start; gap: 16px; min-height: 220px; margin: 0 0 17px; padding: 27px 30px; border: 1px solid #d5dacd; border-radius: 3px; background: #faf9f6; color: #1d3124; box-shadow: 0 14px 35px #24322212; }
+.swot-card:nth-child(1) { z-index: 1; top: 112px; border-color: #2d5a27; background: #2d5a27; color: #faf9f6; }
+.swot-card:nth-child(2) { z-index: 2; top: 130px; }
+.swot-card:nth-child(3) { z-index: 3; top: 148px; background: #e4ead9; }
+.swot-card:nth-child(4) { z-index: 4; top: 166px; background: #f0e5d6; }
+.swot-number { padding-top: 1px; color: #d4a373; font-family: var(--display); font-size: 35px; line-height: 1; }
+.swot-category { margin: 0 0 8px; color: #8d704d; font-size: 9px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
+.swot-card:first-child .swot-category { color: #e0bb8c; }
+.swot-card h3 { margin: 0 0 10px; color: #2d5a27; font-size: clamp(22px, 2.4vw, 28px); line-height: 1.15; }
+.swot-card:first-child h3 { color: #faf9f6; }
+.swot-card div > p:last-child { margin: 0; color: #687365; font-size: 12px; line-height: 1.75; }
+.swot-card:first-child div > p:last-child { color: #e5ecdf; }
+
 .moments-section { background: #e9eddf; }
 .moments-section .section-heading { margin-bottom: 41px; }
 .moments-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 21px; }
@@ -254,6 +275,8 @@ h1 em, h2 em, h3 em { color: var(--green); font-weight: 500; }
   .hero-image-frame { height: 390px; }
   .story-intro-copy { gap: 45px; }
   .story-lower { gap: 38px; }
+  .swot-layout { gap: 38px; }
+  .swot-card { gap: 12px; padding: 24px; }
   .team-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .product-layout { gap: 40px; }
   .ingredients-block { grid-template-columns: 1fr; }
@@ -306,6 +329,15 @@ h1 em, h2 em, h3 em { color: var(--green); font-weight: 500; }
   .story-stack-card:nth-child(n) { position: relative; top: auto; }
   .mission-vision { grid-template-columns: 1fr; gap: 12px; margin-top: 18px; }
   .purpose-card { min-height: 0; padding: 25px; }
+  .swot-layout { grid-template-columns: 1fr; gap: 24px; }
+  .swot-intro { position: relative; top: auto; padding-top: 0; }
+  .swot-intro h2 { max-width: 520px; font-size: clamp(39px, 10vw, 54px); }
+  .swot-flourish { display: none; }
+  .swot-cards { padding-bottom: 0; }
+  .swot-card { position: relative; top: auto !important; min-height: 0; margin-bottom: 12px; padding: 22px 20px; }
+  .swot-number { font-size: 31px; }
+  .swot-card h3 { font-size: 23px; }
+  .swot-card div > p:last-child { font-size: 11px; }
   .moments-grid { grid-template-columns: 1fr; gap: 15px; }
   .moment-card { display: grid; grid-template-columns: 38% 1fr; align-items: stretch; }
   .moment-card img { height: 100%; min-height: 185px; }
