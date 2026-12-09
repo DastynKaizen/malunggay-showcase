@@ -277,6 +277,27 @@
     }));
   }
 
+  function renderTeamChartEditor() {
+    const container = $("#team-chart-editor");
+    const imageField = makeImageField(
+      "Organizational chart image",
+      "orgChartImage",
+      data.team.orgChartImage,
+      { alt: data.team.orgChartImageAlt || "The Good Leaf Company organizational chart" }
+    );
+    const card = makeFormCard("Public organizational chart", [imageField], (form) => {
+      const imagePath = form.get("orgChartImage").trim();
+      if (!imagePath) {
+        setStatus(globalStatus, "Add an organizational chart image path or choose an image file.", true);
+        return;
+      }
+      data.team.orgChartImage = imagePath;
+      saveDraft();
+      renderTeamChartEditor();
+    });
+    container.replaceChildren(card);
+  }
+
   function renderTeamEditor() {
     const container = $("#team-editor");
     const members = data.team.members;
@@ -690,6 +711,7 @@
 
   function renderAllEditors() {
     renderBrandForm();
+    renderTeamChartEditor();
     renderTeamEditor();
     renderUpdates();
     renderMedia();

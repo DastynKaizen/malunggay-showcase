@@ -379,34 +379,14 @@
 
   function renderTeam(team) {
     $("#team-introduction").textContent = team.introduction || "";
-    const grid = $("#team-grid");
-    grid.replaceChildren(...team.members.map((member, index) => {
-      const card = makeElement("article", "team-card reveal");
-      const nameParts = String(member.name || "").trim().split(/\s+/).filter(Boolean);
-      const initials = nameParts.length > 1
-        ? `${nameParts[0].charAt(0)}${nameParts[nameParts.length - 1].charAt(0)}`.toUpperCase()
-        : (nameParts[0] ? nameParts[0].charAt(0).toUpperCase() : "GL");
-      const portrait = makeElement("span", "team-avatar", initials);
-      portrait.setAttribute("aria-hidden", "true");
-      const photo = typeof member.photo === "string" ? member.photo.trim() : "";
-      if (photo) {
-        const image = makeElement("img");
-        image.alt = "";
-        image.loading = "lazy";
-        image.addEventListener("load", () => portrait.classList.add("has-photo"), { once: true });
-        image.addEventListener("error", () => image.remove(), { once: true });
-        image.src = photo;
-        portrait.append(image);
-      }
-      const details = makeElement("div");
-      details.append(
-        makeElement("h3", "", member.name),
-        makeElement("p", "", member.role)
+    const imagePath = typeof team.orgChartImage === "string" ? team.orgChartImage.trim() : "";
+    if (imagePath) {
+      setImage(
+        $("#team-chart-image"),
+        imagePath,
+        team.orgChartImageAlt || "The Good Leaf Company organizational chart showing all seven members, portraits, roles, and hierarchy."
       );
-      if (index === 0) card.classList.add("team-lead");
-      card.append(portrait, details);
-      return card;
-    }));
+    }
   }
 
   const defaultIngredients = [
