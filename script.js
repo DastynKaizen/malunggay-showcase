@@ -35,6 +35,72 @@
       }
     ]
   };
+  const defaultDossier = {
+    eyebrow: "Five field notes",
+    title: "A scoop with five sides",
+    titleLines: ["A scoop with", "five sides."],
+    titleEmphasis: "five sides.",
+    intro: "Open a chapter to explore the people, product, feedback, outreach, and campaigns behind The Good Leaf Company.",
+    items: [
+      {
+        number: "01",
+        title: "Brand Story & Values",
+        summary: "The Good Leaf Company is a student-led business bringing nutrition and sweetness together, one scoop at a time.",
+        details: [
+          { label: "Introduction", text: "Malunggay Ice Cream brings a familiar local leaf into a creamy, affordable treat." },
+          { label: "About us", text: "We are a student-led team turning nutritious, locally available ingredients into a satisfying dessert." },
+          { label: "Mission", text: "To offer delicious, affordable food innovations using nutritious, locally available ingredients—and invite more people to enjoy the goodness of malunggay through satisfying products." },
+          { label: "Vision", text: "To grow into a recognized and trusted student-led food business that inspires people to appreciate locally available ingredients and discover how nutrition and deliciousness can go together." },
+          { label: "Core values", text: "Creativity, teamwork, affordability, product quality, and customer satisfaction." }
+        ]
+      },
+      {
+        number: "02",
+        title: "5 oz Malunggay Ice Cream",
+        summary: "A creamy 5 oz cup of Malunggay Ice Cream for ₱25.",
+        details: [
+          { label: "Price and size", text: "₱25 per 5 oz cup." },
+          { label: "Ingredients", text: "Fresh malunggay, milk, sugar, cream, kremdensada, evaporated milk, natural flavor." },
+          { label: "Pickup and meet-ups", text: "Purok 19, College Park, Maramag; meet-ups at CMU and College Park." }
+        ]
+      },
+      {
+        number: "03",
+        title: "Consumer Survey (30 Tasters)",
+        summary: "Thirty tasters in Valencia City shared feedback on the product's taste, creaminess, and balanced sweetness.",
+        details: [
+          { label: "Community sample", text: "Purok 3 Poblacion and Purok 6 Catumbalon in Valencia City." },
+          { label: "Evaluation highlights", text: "Respondents praised the taste, creamy texture, and balanced sweetness." },
+          { label: "Recommendation", text: "30/30 respondents said they would recommend the product." }
+        ]
+      },
+      {
+        number: "04",
+        title: "Sales Promotions & Outreach",
+        summary: "Pre-order announcements, bundle and group offers, and sampling can help more neighbors discover a ₱25 cup.",
+        details: [
+          { label: "Promotion ideas", text: "Share pre-order announcements, bundle or group offers for ₱25 cups, and community sampling invitations." },
+          { label: "Outreach", text: "Connect with the GOOD LEAF Company community on the official Facebook page." }
+        ],
+        actions: [
+          { label: "GOOD LEAF Company on Facebook", href: FACEBOOK_URL }
+        ]
+      },
+      {
+        number: "05",
+        title: "TV & Radio Campaigns",
+        summary: "Explore the student team's TV and Radio Advertisements, with the latest media managed in the admin editor.",
+        details: [
+          { label: "TV Advertisement", text: "Watch the visual product story and promotional message." },
+          { label: "Radio Advertisement", text: "Listen to the spoken campaign and product invitation." }
+        ],
+        actions: [
+          { label: "Our TV Advertisement", href: "#tv-advertisement" },
+          { label: "Our Radio Advertisement", href: "#radio-advertisement" }
+        ]
+      }
+    ]
+  };
   const menuToggle = $(".menu-toggle");
   const navLinks = $(".nav-links");
   const mediaDialog = $(".media-dialog");
@@ -187,6 +253,100 @@
       );
       return card;
     }));
+  }
+
+  function setDossierItemOpen(item, isOpen) {
+    const toggle = $(".dossier-toggle", item);
+    const panel = $(".dossier-panel", item);
+    item.classList.toggle("is-open", isOpen);
+    toggle.setAttribute("aria-expanded", String(isOpen));
+    panel.setAttribute("aria-hidden", String(!isOpen));
+    panel.toggleAttribute("inert", !isOpen);
+  }
+
+  function renderDossier(dossier) {
+    const source = dossier && typeof dossier === "object" ? dossier : {};
+    const textOrFallback = (value, fallback) => (
+      typeof value === "string" && value.trim() ? value.trim() : fallback
+    );
+    $("#dossier-eyebrow").textContent = textOrFallback(source.eyebrow, defaultDossier.eyebrow);
+    const titleLines = Array.isArray(source.titleLines) ? source.titleLines : defaultDossier.titleLines;
+    if (titleLines.length >= 2 && titleLines[0] && titleLines[1]) {
+      setHeading($("#dossier-title"), titleLines[0], titleLines[1], source.titleEmphasis || defaultDossier.titleEmphasis);
+    } else {
+      $("#dossier-title").textContent = textOrFallback(source.title, defaultDossier.title);
+    }
+    $("#dossier-intro").textContent = textOrFallback(source.intro, defaultDossier.intro);
+    const sourceItems = Array.isArray(source.items) ? source.items : [];
+    const cards = defaultDossier.items.map((fallback, index) => {
+      const item = sourceItems[index] && typeof sourceItems[index] === "object" ? sourceItems[index] : {};
+      const number = textOrFallback(item.number, fallback.number);
+      const panelId = `dossier-panel-${index + 1}`;
+      const toggleId = `dossier-toggle-${index + 1}`;
+      const isOpen = index === 0;
+      const card = makeElement("article", "dossier-item reveal");
+      const heading = makeElement("h3", "dossier-item-heading");
+      const toggle = makeElement("button", "dossier-toggle");
+      toggle.type = "button";
+      toggle.id = toggleId;
+      toggle.dataset.dossierToggle = "true";
+      toggle.setAttribute("aria-expanded", String(isOpen));
+      toggle.setAttribute("aria-controls", panelId);
+      const numberLabel = makeElement("span", "dossier-number", number);
+      const titleLabel = makeElement("span", "dossier-label", textOrFallback(item.title, fallback.title));
+      const icon = makeElement("span", "dossier-icon");
+      icon.setAttribute("aria-hidden", "true");
+      toggle.append(numberLabel, titleLabel, icon);
+      heading.append(toggle);
+
+      const panel = makeElement("div", "dossier-panel");
+      panel.id = panelId;
+      panel.setAttribute("role", "region");
+      panel.setAttribute("aria-labelledby", toggleId);
+      const inner = makeElement("div", "dossier-panel-inner");
+      inner.append(makeElement("p", "dossier-summary", textOrFallback(item.summary, fallback.summary)));
+      const details = Array.isArray(item.details) && item.details.length ? item.details : fallback.details;
+      const detailList = makeElement("dl", "dossier-details");
+      fallback.details.forEach((defaultDetail, detailIndex) => {
+        const detail = details[detailIndex] && typeof details[detailIndex] === "object"
+          ? details[detailIndex]
+          : defaultDetail;
+        const row = makeElement("div");
+        row.append(
+          makeElement("dt", "", textOrFallback(detail.label, defaultDetail.label)),
+          makeElement("dd", "", textOrFallback(detail.text, defaultDetail.text))
+        );
+        detailList.append(row);
+      });
+      inner.append(detailList);
+
+      const incomingActions = Array.isArray(item.actions) && item.actions.length
+        ? item.actions
+        : fallback.actions || [];
+      const actions = incomingActions.filter((action) => (
+        action && (action.href === FACEBOOK_URL || action.href === "#tv-advertisement" || action.href === "#radio-advertisement")
+      ));
+      if (actions.length) {
+        const actionList = makeElement("div", "dossier-actions");
+        actions.forEach((action) => {
+          const link = makeElement("a", "dossier-link", action.label || "Explore this section");
+          link.href = action.href;
+          if (action.href === FACEBOOK_URL) {
+            link.target = "_blank";
+            link.rel = "noreferrer";
+          }
+          link.append(makeElement("span", "", action.href.startsWith("#") ? "↓" : "↗"));
+          link.lastElementChild.setAttribute("aria-hidden", "true");
+          actionList.append(link);
+        });
+        inner.append(actionList);
+      }
+      panel.append(inner);
+      card.append(heading, panel);
+      setDossierItemOpen(card, isOpen);
+      return card;
+    });
+    $("#dossier-list").replaceChildren(...cards);
   }
 
   function renderSwot(swot) {
@@ -427,10 +587,18 @@
     );
     $("#ads-description").textContent = media.description || "";
     const grid = $("#ads-grid");
+    const assignedCampaignAnchors = new Set();
     grid.replaceChildren(...media.videos.map((item) => {
       mediaContent[item.id] = item;
       const isFeatured = item.id === media.featuredId;
       const card = makeElement("article", `ad-card reveal${/radio/i.test(item.type) ? " ad-card-radio" : ""}`);
+      const campaignAnchor = /radio/i.test(item.type)
+        ? "radio-advertisement"
+        : /tv|television/i.test(item.type) ? "tv-advertisement" : "";
+      if (campaignAnchor && !assignedCampaignAnchors.has(campaignAnchor)) {
+        card.id = campaignAnchor;
+        assignedCampaignAnchors.add(campaignAnchor);
+      }
       const cover = makeElement("div", "ad-cover");
       const image = makeElement("img");
       setImage(image, item.image, item.imageAlt, item.imageFallback);
@@ -482,6 +650,7 @@
     renderBrand(data);
     renderHero(data.hero);
     renderAbout(data.about);
+    renderDossier(data.dossier);
     renderSwot(data.swot);
     renderMoments(data.updates);
     renderTeam(data.team);
@@ -579,6 +748,16 @@
       initializeMotion();
     }
   }
+
+  document.addEventListener("click", (event) => {
+    const toggle = event.target.closest("[data-dossier-toggle]");
+    if (!toggle) return;
+    const selectedItem = toggle.closest(".dossier-item");
+    const open = toggle.getAttribute("aria-expanded") !== "true";
+    $$(".dossier-item", $("#dossier-list")).forEach((item) => {
+      setDossierItemOpen(item, item === selectedItem && open);
+    });
+  });
 
   document.addEventListener("click", (event) => {
     const control = event.target.closest("[data-open-media]");

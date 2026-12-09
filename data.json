@@ -277,6 +277,130 @@
       }
     ]
   },
+  "dossier": {
+    "eyebrow": "Five field notes",
+    "title": "A scoop with five sides",
+    "titleLines": [
+      "A scoop with",
+      "five sides."
+    ],
+    "titleEmphasis": "five sides.",
+    "intro": "Open a chapter to explore the people, product, feedback, outreach, and campaigns behind The Good Leaf Company.",
+    "items": [
+      {
+        "number": "01",
+        "title": "Brand Story & Values",
+        "summary": "The Good Leaf Company is a student-led business bringing nutrition and sweetness together, one scoop at a time.",
+        "details": [
+          {
+            "label": "Introduction",
+            "text": "Malunggay Ice Cream brings a familiar local leaf into a creamy, affordable treat."
+          },
+          {
+            "label": "About us",
+            "text": "We are a student-led team turning nutritious, locally available ingredients into a satisfying dessert."
+          },
+          {
+            "label": "Mission",
+            "text": "To offer delicious, affordable food innovations using nutritious, locally available ingredients—and invite more people to enjoy the goodness of malunggay through satisfying products."
+          },
+          {
+            "label": "Vision",
+            "text": "To grow into a recognized and trusted student-led food business that inspires people to appreciate locally available ingredients and discover how nutrition and deliciousness can go together."
+          },
+          {
+            "label": "Core values",
+            "text": "Creativity, teamwork, affordability, product quality, and customer satisfaction."
+          }
+        ]
+      },
+      {
+        "number": "02",
+        "title": "5 oz Malunggay Ice Cream",
+        "summary": "A creamy 5 oz cup of Malunggay Ice Cream for ₱25.",
+        "details": [
+          {
+            "label": "Price and size",
+            "text": "₱25 per 5 oz cup."
+          },
+          {
+            "label": "Ingredients",
+            "text": "Fresh malunggay, milk, sugar, cream, kremdensada, evaporated milk, natural flavor."
+          },
+          {
+            "label": "Pickup and meet-ups",
+            "text": "Purok 19, College Park, Maramag; meet-ups at CMU and College Park."
+          }
+        ]
+      },
+      {
+        "number": "03",
+        "title": "Consumer Survey (30 Tasters)",
+        "summary": "Thirty tasters in Valencia City shared feedback on the product's taste, creaminess, and balanced sweetness.",
+        "details": [
+          {
+            "label": "Community sample",
+            "text": "Purok 3 Poblacion and Purok 6 Catumbalon in Valencia City."
+          },
+          {
+            "label": "Evaluation highlights",
+            "text": "Respondents praised the taste, creamy texture, and balanced sweetness."
+          },
+          {
+            "label": "Recommendation",
+            "text": "30/30 respondents said they would recommend the product."
+          }
+        ]
+      },
+      {
+        "number": "04",
+        "title": "Sales Promotions & Outreach",
+        "summary": "Pre-order announcements, bundle and group offers, and sampling can help more neighbors discover a ₱25 cup.",
+        "details": [
+          {
+            "label": "Promotion ideas",
+            "text": "Share pre-order announcements, bundle or group offers for ₱25 cups, and community sampling invitations."
+          },
+          {
+            "label": "Outreach",
+            "text": "Connect with the GOOD LEAF Company community on the official Facebook page."
+          }
+        ],
+        "actions": [
+          {
+            "label": "GOOD LEAF Company on Facebook",
+            "href": "https://www.facebook.com/profile.php?id=61587491836593",
+            "external": true
+          }
+        ]
+      },
+      {
+        "number": "05",
+        "title": "TV & Radio Campaigns",
+        "summary": "Explore the student team's TV and Radio Advertisements, with the latest media managed in the admin editor.",
+        "details": [
+          {
+            "label": "TV Advertisement",
+            "text": "Watch the visual product story and promotional message."
+          },
+          {
+            "label": "Radio Advertisement",
+            "text": "Listen to the spoken campaign and product invitation."
+          }
+        ],
+        "actions": [
+          {
+            "label": "Our TV Advertisement",
+            "href": "#tv-advertisement"
+          },
+          {
+            "label": "Our Radio Advertisement",
+            "href": "#radio-advertisement"
+          }
+        ]
+      }
+    ]
+  },
   "team": {
     "introduction": "The Good Leaf Company believes that teamwork, cooperation, and proper management are important in running a successful business. Our members share responsibilities across production, finance, marketing, sales, budgeting, social media, and logistics. Through collaboration and shared commitment, we work together to provide quality and affordable Malunggay Ice Cream.",
     "members": [

@@ -441,7 +441,7 @@
     const trimmed = rawUrl.trim();
     if (!trimmed) return { kind: "none", src: "" };
     if (/\.(mp3|m4a|aac|wav|oga)(\?|#|$)/i.test(trimmed)) return { kind: "audio", src: trimmed };
-    if (/\.(mp4|webm|ogg)(\?|#|$)/i.test(trimmed)) return { kind: "video", src: trimmed };
+    if (/\.(mp4|webm|ogv|ogg|mov)(\?|#|$)/i.test(trimmed)) return { kind: "video", src: trimmed };
     if (/youtube\.com\/embed\/|facebook\.com\/plugins\/video\.php/i.test(trimmed)) return { kind: "iframe", src: trimmed };
     try {
       const parsed = new URL(trimmed);
@@ -460,8 +460,8 @@
       }
       if (host === "drive.google.com" && parsed.protocol === "https:") {
         const parts = parsed.pathname.split("/").filter(Boolean);
-        if (parts[0] === "file" && parts[1] === "d" && parts[2] && parts[3] === "preview") {
-          return { kind: "iframe", src: `https://drive.google.com${parsed.pathname}${parsed.search}` };
+        if (parts[0] === "file" && parts[1] === "d" && parts[2] && ["view", "preview"].includes(parts[3])) {
+          return { kind: "iframe", src: `https://drive.google.com/file/d/${encodeURIComponent(parts[2])}/preview` };
         }
       }
       if (["facebook.com", "m.facebook.com", "fb.watch"].includes(host)) {
@@ -491,8 +491,8 @@
       preview.append(frame);
     } else {
       preview.append(el("div", { className: "embed-empty" }, info.kind === "fallback"
-        ? "This link cannot be embedded here. It will still be saved; try YouTube, Facebook, Google Drive /preview, MP4, or audio links."
-        : "Paste a YouTube, Facebook, Google Drive /preview, MP4, or audio link to preview it."));
+        ? "This link cannot be embedded here. It will still be saved; try YouTube, Facebook, Google Drive /view or /preview, MP4, or audio links."
+        : "Paste a YouTube, Facebook, Google Drive /view or /preview, MP4, or audio link to preview it."));
     }
   }
 
@@ -505,7 +505,7 @@
       makeField("Accessible play label", "ariaLabel", video.ariaLabel),
       makeField("Image alt text", "imageAlt", video.imageAlt, { wide: true }),
       makeField("Cover image fallback URL", "imageFallback", video.imageFallback, { wide: true }),
-      makeField("Video/audio URL (YouTube, Facebook, Google Drive /preview, MP4, or audio file)", "videoUrl", video.videoUrl, { wide: true })
+      makeField("Video/audio URL (YouTube, Facebook, Google Drive /view or /preview, MP4, or audio file)", "videoUrl", video.videoUrl, { wide: true })
     ];
     fields.unshift(makeField("Video ID", "id", video.id || "", { help: "Keep it short and unique." }));
     fields.push(makeImageField("Cover image", "image", video.image, { alt: video.imageAlt }));
