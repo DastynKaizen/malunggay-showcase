@@ -109,6 +109,7 @@
   const mediaDialogPlayer = $(".media-dialog-player");
   const mediaDialogNote = $(".media-dialog-note");
   let mediaContent = {};
+  let mediaDialogReturnState = null;
 
   document.documentElement.classList.add("js-motion");
 
@@ -593,6 +594,12 @@
     }
   }
 
+  function stopMediaPlayer() {
+    mediaDialogPlayer.querySelectorAll("video, audio").forEach((player) => player.pause());
+    mediaDialogPlayer.querySelectorAll("iframe").forEach((frame) => frame.removeAttribute("src"));
+    mediaDialogPlayer.replaceChildren();
+  }
+
   function renderAdvertisements(media) {
     mediaContent = {};
     $("#ads-eyebrow").textContent = media.eyebrow || "A little picture, a little sound";
@@ -782,11 +789,36 @@
     mediaDialogType.textContent = item.type || "The Good Leaf Company";
     mediaDialogTitle.textContent = item.title || "Advertisement";
     renderMediaPlayer(item);
+    mediaDialogReturnState = {
+      hash: window.location.hash,
+      scrollX: window.scrollX,
+      scrollY: window.scrollY
+    };
     mediaDialog.showModal();
   });
 
   $(".dialog-close", mediaDialog).addEventListener("click", () => mediaDialog.close());
-  mediaDialog.addEventListener("close", () => mediaDialogPlayer.replaceChildren());
+  mediaDialog.addEventListener("close", () => {
+    const returnState = mediaDialogReturnState;
+    mediaDialogReturnState = null;
+    stopMediaPlayer();
+    if (!returnState) return;
+
+    requestAnimationFrame(() => {
+      if (window.location.hash !== returnState.hash) {
+        window.history.replaceState(
+          window.history.state,
+          "",
+          `${window.location.pathname}${window.location.search}${returnState.hash}`
+        );
+      }
+      window.scrollTo({
+        left: returnState.scrollX,
+        top: returnState.scrollY,
+        behavior: "instant"
+      });
+    });
+  });
   mediaDialog.addEventListener("click", (event) => {
     if (event.target === mediaDialog) mediaDialog.close();
   });
