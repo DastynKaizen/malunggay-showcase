@@ -147,7 +147,7 @@
     "titlePrefix": "Our ",
     "titleEmphasis": "advertisements.",
     "description": "Watch our TV and radio advertisements. Paste YouTube, Facebook, or MP4 links in the admin editor when the videos are ready.",
-    "featuredId": "tv-advertisement-video",
+    "featuredId": "radio-advertisement-audio",
     "featuredEyebrow": "TV Advertisement",
     "featuredHeadline": "Bringing the goodness of Malunggay to your screen.",
     "featuredDescription": "See how our advertisement introduces the unique, delicious, and affordable Malunggay Ice Cream.",
@@ -174,7 +174,7 @@
         "image": "images/radio-advertisement.jpg",
         "imageFallback": "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=900&q=85",
         "imageAlt": "A microphone in a recording studio",
-        "videoUrl": ""
+        "videoUrl": "https://drive.google.com/file/d/13-Tt_QGQdASf-UwE47m9n8Z3fFLtEFTd/view?usp=drivesdk"
       }
     ]
   },
