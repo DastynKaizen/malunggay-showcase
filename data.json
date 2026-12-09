@@ -9,7 +9,7 @@
     "description": "The Good Leaf Company brings nutrition and sweetness together with affordable Malunggay Ice Cream.",
     "openGraphTitle": "The Good Leaf Company | Malunggay Ice Cream",
     "openGraphDescription": "Sustansya ng Malunggay, Sarap ng Ice Cream! Bringing nutrition and sweetness together, one scoop at a time.",
-    "openGraphImage": "images/company-latest-story.jpg",
+    "openGraphImage": "images/good-leaf-source-5.jpeg",
     "openGraphUrl": "https://www.facebook.com/ryle.mabitad",
     "location": {
       "title": "Pickup & meetup",
@@ -73,7 +73,7 @@
       "title": "Welcome to The Good Leaf Company",
       "excerpt": "A student-led business bringing nutrition and sweetness together in an affordable Malunggay Ice Cream.",
       "ariaLabel": "Read the introduction to The Good Leaf Company",
-      "image": "images/company-latest-story.jpg",
+      "image": "images/good-leaf-source-5.jpeg",
       "imageFallback": "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=900&q=85",
       "imageAlt": "A serving of Malunggay Ice Cream",
       "copy": [
@@ -92,7 +92,7 @@
       "title": "Meet The Good Leaf Company team",
       "excerpt": "A student-led team working together to bring Malunggay Ice Cream from preparation to pickup.",
       "ariaLabel": "Read about The Good Leaf Company organizational structure",
-      "image": "images/organizational-structure.jpg",
+      "image": "images/good-leaf-source-4.png",
       "imageFallback": "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=85",
       "imageAlt": "A student team working together",
       "copy": [
@@ -111,7 +111,7 @@
       "title": "Our TV Advertisement",
       "excerpt": "Bringing the goodness of Malunggay to your screen with a creative, affordable frozen treat.",
       "ariaLabel": "Read about The Good Leaf Company TV advertisement",
-      "image": "images/tv-advertisement.jpg",
+      "image": "images/good-leaf-source-6.jpeg",
       "imageFallback": "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=900&q=85",
       "imageAlt": "A screen ready to show a product advertisement",
       "copy": [
@@ -130,7 +130,7 @@
       "title": "Our Radio Advertisement",
       "excerpt": "An entertaining audio message sharing the unique concept, affordability, and delicious taste of our ice cream.",
       "ariaLabel": "Read about The Good Leaf Company radio advertisement",
-      "image": "images/radio-advertisement.jpg",
+      "image": "images/narrative-photo-01.jpeg",
       "imageFallback": "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=900&q=85",
       "imageAlt": "A microphone in a recording studio",
       "copy": [
@@ -159,8 +159,8 @@
         "type": "TV Advertisement",
         "duration": "Promotional video",
         "ariaLabel": "Play The Good Leaf Company TV advertisement",
-        "image": "images/tv-advertisement.jpg",
-        "imageFallback": "https://drive.google.com/file/d/1Lms-wlEWofQEy83HtS76Cm0Xhzm556Ji/view",
+        "image": "images/good-leaf-source-6.jpeg",
+        "imageFallback": "images/malunggay-ice-cream-poster.jpeg",
         "imageAlt": "A screen ready to show a product advertisement",
         "videoUrl": "https://drive.google.com/file/d/1Lms-wlEWofQEy83HtS76Cm0Xhzm556Ji/view?usp=drivesdk"
       },
@@ -171,7 +171,7 @@
         "type": "Radio Advertisement",
         "duration": "Audio advertisement",
         "ariaLabel": "Play The Good Leaf Company radio advertisement",
-        "image": "images/radio-advertisement.jpg",
+        "image": "images/narrative-photo-01.jpeg",
         "imageFallback": "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=900&q=85",
         "imageAlt": "A microphone in a recording studio",
         "videoUrl": "https://drive.google.com/file/d/13-Tt_QGQdASf-UwE47m9n8Z3fFLtEFTd/view?usp=drivesdk"
@@ -242,37 +242,37 @@
         "name": "Ryle Mabitad",
         "role": "Production Manager",
         "isLead": true,
-        "photo": ""
+        "photo": "images/team-ryle-mabitad.jpeg"
       },
       {
         "name": "Emailyn Ruba",
         "role": "Financial Manager",
-        "photo": ""
+        "photo": "images/team-emailyn-ruba.jpeg"
       },
       {
         "name": "Michaela Paculanan",
         "role": "Marketing Manager",
-        "photo": ""
+        "photo": "images/team-michaela-paculanan.jpeg"
       },
       {
         "name": "Jeah Mae Bellita",
         "role": "Sales Manager",
-        "photo": ""
+        "photo": "images/team-jeah-mae-bellita.jpeg"
       },
       {
         "name": "Jamaica Flores",
         "role": "Budgeting",
-        "photo": ""
+        "photo": "images/team-jamaica-flores.jpeg"
       },
       {
         "name": "Charisse Frias",
         "role": "Social Media Coordination",
-        "photo": ""
+        "photo": "images/team-charisse-frias.jpeg"
       },
       {
         "name": "Venz Ornopia",
         "role": "Logistic Manager",
-        "photo": ""
+        "photo": "images/team-venz-ornopia.jpeg"
       }
     ]
   }
