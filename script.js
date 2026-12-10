@@ -4,37 +4,6 @@
   const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61587491836593";
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
-  const defaultSwot = {
-    eyebrow: "The Good Leaf Company",
-    title: "Strategic Outlook — SWOT Analysis",
-    subtitle: "A thoughtful look at how The Good Leaf Company evaluates its market position and finds room to grow.",
-    items: [
-      {
-        number: "01",
-        category: "Strengths",
-        title: "Unique Superfood Formulation",
-        description: "Core strength lies in infusing a delicious, creamy ice cream base with nutrient-rich Malunggay—offering a guilt-free indulgence that differentiates the brand from traditional ice cream and appeals to health-conscious consumers."
-      },
-      {
-        number: "02",
-        category: "Weaknesses",
-        title: "Flavor Balance & Consumer Education",
-        description: "Integrating an herbaceous green without compromising expected sweetness and creaminess requires precise formulation, alongside consumer education to shift perceptions away from savory vegetable dishes."
-      },
-      {
-        number: "03",
-        category: "Opportunities",
-        title: "Functional & Local Food Trends",
-        description: "Capitalize on the rising demand for functional, natural, plant-based, and locally sourced treats—with future potential to expand into complementary herbal infusions like Turmeric or Ginger."
-      },
-      {
-        number: "04",
-        category: "Threats",
-        title: "Saturated Market & Price Sensitivity",
-        description: "Competing against established frozen dessert brands, rapidly shifting consumer preferences, and budget-conscious trade-downs during tighter economic periods."
-      }
-    ]
-  };
   const defaultDossier = {
     eyebrow: "Five field notes",
     title: "A scoop with five sides",
@@ -111,6 +80,35 @@
   let mediaContent = {};
   let mediaDialogReturnState = null;
 
+  function initializePreloader() {
+    const preloader = $("#site-preloader");
+    const root = document.documentElement;
+    if (!preloader) return;
+    if (
+      root.classList.contains("preloader-skip") ||
+      root.classList.contains("preloader-reduced") ||
+      root.classList.contains("preloader-failsafe") ||
+      preloader.classList.contains("is-failsafe")
+    ) {
+      preloader.remove();
+      return;
+    }
+
+    root.classList.add("preloader-active");
+    window.setTimeout(() => {
+      if (!preloader.isConnected || preloader.classList.contains("is-failsafe")) return;
+      root.classList.add("preloader-entering");
+      preloader.classList.add("is-copy-leaving");
+      window.setTimeout(() => {
+        if (preloader.isConnected && !preloader.classList.contains("is-failsafe")) {
+          preloader.classList.add("is-leaving");
+        }
+      }, 180);
+      window.setTimeout(() => preloader.remove(), 850);
+    }, 1400);
+  }
+
+  initializePreloader();
   document.documentElement.classList.add("js-motion");
 
   function makeElement(tag, className = "", text = "") {
@@ -350,27 +348,6 @@
     $("#dossier-list").replaceChildren(...cards);
   }
 
-  function renderSwot(swot) {
-    const source = swot && typeof swot === "object" ? swot : {};
-
-    const sourceItems = Array.isArray(source.items) ? source.items : [];
-    const cards = defaultSwot.items.map((fallback, index) => {
-      const item = sourceItems[index] && typeof sourceItems[index] === "object" ? sourceItems[index] : {};
-      const card = makeElement("article", "swot-card reveal");
-      card.setAttribute("role", "listitem");
-      const number = makeElement("span", "swot-number", textOrFallback(item.number, fallback.number));
-      const copy = makeElement("div");
-      copy.append(
-        makeElement("p", "swot-category", `· ${textOrFallback(item.category, fallback.category)} —`),
-        makeElement("h3", "", textOrFallback(item.title, fallback.title)),
-        makeElement("p", "", textOrFallback(item.description, fallback.description))
-      );
-      card.append(number, copy);
-      return card;
-    });
-    $("#swot-cards").replaceChildren(...cards);
-  }
-
   function renderTeam(team) {
     $("#team-introduction").textContent = team.introduction || "";
     const imagePath = typeof team.orgChartImage === "string" ? team.orgChartImage.trim() : "";
@@ -443,6 +420,14 @@
     ringLabels.forEach((label, index) => {
       if (ingredients[index]) label.textContent = ingredients[index];
     });
+    const orbitMotionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updateOrbitMotion = () => orbit.classList.toggle("is-orbiting", !orbitMotionPreference.matches);
+    updateOrbitMotion();
+    if (typeof orbitMotionPreference.addEventListener === "function") {
+      orbitMotionPreference.addEventListener("change", updateOrbitMotion);
+    } else {
+      orbitMotionPreference.addListener(updateOrbitMotion);
+    }
     const grid = $("#ingredient-grid");
     grid.replaceChildren(...ingredients.map((ingredient) => makeElement("span", "ingredient-chip", ingredient)));
   }
@@ -647,7 +632,6 @@
     renderHero(data.hero);
     renderAbout(data.about);
     renderDossier(data.dossier);
-    renderSwot(data.swot);
     renderMoments(data.updates);
     renderTeam(data.team);
     renderProduct(data.goods[0], data.brand);
@@ -808,6 +792,26 @@
       menuToggle.setAttribute("aria-expanded", "false");
       menuToggle.setAttribute("aria-label", "Open navigation");
       navLinks.classList.remove("is-open");
+    });
+  });
+  const documentCards = $$("[data-document-card]");
+  documentCards.forEach((card) => {
+    const spine = $(".card-spine", card);
+    spine.addEventListener("click", (event) => {
+      if (card.classList.contains("is-active")) return;
+      documentCards.forEach((item) => {
+        const isActive = item === card;
+        item.classList.toggle("is-active", isActive);
+        $(".card-spine", item).setAttribute("aria-expanded", String(isActive));
+        const content = $(".card-content", item);
+        content.inert = !isActive;
+        content.setAttribute("aria-hidden", String(!isActive));
+      });
+      if (event.detail === 0) {
+        window.setTimeout(() => {
+          if (card.classList.contains("is-active")) $(".card-heading", card).focus({ preventScroll: true });
+        }, window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 300);
+      }
     });
   });
   document.addEventListener("keydown", (event) => {

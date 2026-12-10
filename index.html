@@ -12,15 +12,60 @@
     <meta property="og:image" content="images/945579179-1897904127868202-5224649098470975555-n-1796570581197.png" />
     <meta property="og:url" content="https://www.facebook.com/profile.php?id=61587491836593" />
     <title>The Good Leaf Company | Malunggay Ice Cream</title>
+    <script>
+      (() => {
+        const root = document.documentElement;
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          root.classList.add("preloader-reduced");
+          return;
+        }
+        try {
+          if (window.sessionStorage.getItem("goodLeafPreloaderPlayed") === "true") {
+            root.classList.add("preloader-skip");
+            return;
+          }
+          window.sessionStorage.setItem("goodLeafPreloaderPlayed", "true");
+        } catch (error) {
+          console.warn("Session storage is unavailable; the preloader may run again on reload.", error);
+        }
+        root.classList.add("preloader-first-visit");
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="style.css?v=13" />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" /></noscript>
+    <link rel="stylesheet" href="style.css?v=15" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
-    <script src="script.js?v=15" defer></script>
+    <script src="script.js?v=17" defer></script>
   </head>
   <body>
+    <div class="site-preloader" id="site-preloader" aria-hidden="true">
+      <div class="preloader-content">
+        <div class="preloader-crest">
+          <span class="preloader-botanical-ring"></span>
+          <span class="preloader-brand-mark">g.</span>
+          <span class="preloader-sprout">✳</span>
+        </div>
+        <p class="preloader-tagline">
+          <span class="preloader-line-mask"><span>Sustansya ng Malunggay,</span></span>
+          <span class="preloader-line-mask"><span>Sarap ng Ice Cream!</span></span>
+        </p>
+        <div class="preloader-progress" aria-hidden="true"><span></span></div>
+      </div>
+    </div>
+    <noscript><style>#site-preloader { display: none !important; }</style></noscript>
+    <script>
+      window.setTimeout(() => {
+        const curtain = document.getElementById("site-preloader");
+        if (curtain) {
+          document.documentElement.classList.add("preloader-failsafe");
+          curtain.classList.add("is-failsafe");
+        }
+      }, 2500);
+    </script>
     <header class="site-header">
       <nav class="navbar wrap" aria-label="Main navigation">
         <a class="brand" href="#home" aria-label="The Good Leaf Company home">
@@ -33,7 +78,7 @@
         <div class="nav-links" id="nav-links">
           <a href="#story">Our story</a>
           <a href="#dossier">Field notes</a>
-          <a href="#swot">SWOT</a>
+          <a href="#documents">Documents</a>
           <a href="#team">Our team</a>
           <a href="#product">The scoop</a>
           <a href="#survey">Taste test</a>
@@ -116,29 +161,88 @@
         </div>
       </section>
 
-      <section class="swot-section section-pad" id="swot" aria-label="SWOT analysis">
-        <div class="wrap swot-layout">
-          <div class="swot-intro reveal">
-            <span class="swot-flourish" aria-hidden="true">✳</span>
-          </div>
-          <div class="swot-cards" id="swot-cards" role="list" aria-label="SWOT analysis">
-            <article class="swot-card reveal" role="listitem">
-              <span class="swot-number">01</span>
-              <div><p class="swot-category">· Strengths —</p><h3>Unique Superfood Formulation</h3><p>Core strength lies in infusing a delicious, creamy ice cream base with nutrient-rich Malunggay—offering a guilt-free indulgence that differentiates the brand from traditional ice cream and appeals to health-conscious consumers.</p></div>
-            </article>
-            <article class="swot-card reveal" role="listitem">
-              <span class="swot-number">02</span>
-              <div><p class="swot-category">· Weaknesses —</p><h3>Flavor Balance &amp; Consumer Education</h3><p>Integrating an herbaceous green without compromising expected sweetness and creaminess requires precise formulation, alongside consumer education to shift perceptions away from savory vegetable dishes.</p></div>
-            </article>
-            <article class="swot-card reveal" role="listitem">
-              <span class="swot-number">03</span>
-              <div><p class="swot-category">· Opportunities —</p><h3>Functional &amp; Local Food Trends</h3><p>Capitalize on the rising demand for functional, natural, plant-based, and locally sourced treats—with future potential to expand into complementary herbal infusions like Turmeric or Ginger.</p></div>
-            </article>
-            <article class="swot-card reveal" role="listitem">
-              <span class="swot-number">04</span>
-              <div><p class="swot-category">· Threats —</p><h3>Saturated Market &amp; Price Sensitivity</h3><p>Competing against established frozen dessert brands, rapidly shifting consumer preferences, and budget-conscious trade-downs during tighter economic periods.</p></div>
-            </article>
-          </div>
+      <section class="documents-section section-pad" id="documents" aria-label="Project documents">
+        <div class="document-gallery">
+          <article class="doc-card doc-card-forest is-active" data-document-card>
+            <button class="card-spine" id="card-spine-01" type="button" aria-expanded="true" aria-controls="card-content-01" aria-label="Slide 01, Sensory Evaluation">
+              <span class="spine-number">01</span>
+              <span class="spine-title">Sensory Evaluation</span>
+            </button>
+            <div class="card-content" id="card-content-01" role="region" aria-labelledby="card-heading-01" aria-hidden="false">
+              <div class="document-preview">
+                <img class="document-thumbnail" src="images/document-previews/sensory-evaluation.png" loading="lazy" alt="First page of the Sensory Evaluation document" />
+              </div>
+              <div class="card-copy">
+                <p class="document-meta">01 · WORD DOCUMENT</p>
+                <h2 class="card-heading" id="card-heading-01" tabindex="-1">Sensory Evaluation</h2>
+                <p class="document-description">A sensory evaluation of the Malunggay Ice Cream.</p>
+                <div class="document-actions">
+                  <a class="document-action document-action-primary" href="documents/malunggay-ice-cream-narrative.pdf" target="_blank" rel="noopener noreferrer">Open PDF</a>
+                  <a class="document-action" href="documents/malunggay-ice-cream-narrative.docx" download="malunggay-ice-cream-narrative.docx">Download</a>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="doc-card doc-card-brown" data-document-card>
+            <button class="card-spine" id="card-spine-02" type="button" aria-expanded="false" aria-controls="card-content-02" aria-label="Slide 02, Sales Promotion">
+              <span class="spine-number">02</span>
+              <span class="spine-title">Sales Promotion</span>
+            </button>
+            <div class="card-content" id="card-content-02" role="region" aria-labelledby="card-heading-02" aria-hidden="true" inert>
+              <div class="document-preview">
+                <img class="document-thumbnail" src="images/document-previews/sales-promotion.png" loading="lazy" alt="First page of the Sales Promotion document" />
+              </div>
+              <div class="card-copy">
+                <p class="document-meta">02 · PDF DOCUMENT</p>
+                <h2 class="card-heading" id="card-heading-02" tabindex="-1">Sales Promotion</h2>
+                <p class="document-description">Sales-promotion ideas for the Malunggay Ice Cream project.</p>
+                <div class="document-actions">
+                  <a class="document-action document-action-primary" href="documents/29-items-with-different-sales-promotions.pdf" target="_blank" rel="noopener noreferrer">Open PDF</a>
+                  <a class="document-action" href="documents/29-items-with-different-sales-promotions.pdf" download="29-items-with-different-sales-promotions.pdf">Download</a>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="doc-card doc-card-sage" data-document-card>
+            <button class="card-spine" id="card-spine-03" type="button" aria-expanded="false" aria-controls="card-content-03" aria-label="Slide 03, SWOT Analysis">
+              <span class="spine-number">03</span>
+              <span class="spine-title">SWOT Analysis</span>
+            </button>
+            <div class="card-content" id="card-content-03" role="region" aria-labelledby="card-heading-03" aria-hidden="true" inert>
+              <div class="document-preview">
+                <img class="document-thumbnail" src="images/document-previews/swot-analysis.png" loading="lazy" alt="First page of the SWOT Analysis document" />
+              </div>
+              <div class="card-copy">
+                <p class="document-meta">03 · WORD DOCUMENT</p>
+                <h2 class="card-heading" id="card-heading-03" tabindex="-1">SWOT Analysis</h2>
+                <p class="document-description">A SWOT analysis of Malunggay Ice Cream.</p>
+                <div class="document-actions">
+                  <a class="document-action document-action-primary" href="documents/the-malunggay-ice-cream-swot-analysis.pdf" target="_blank" rel="noopener noreferrer">Open PDF</a>
+                  <a class="document-action" href="documents/the-malunggay-ice-cream-swot-analysis.docx" download="the-malunggay-ice-cream-swot-analysis.docx">Download</a>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article class="doc-card doc-card-ochre" data-document-card>
+            <button class="card-spine" id="card-spine-04" type="button" aria-expanded="false" aria-controls="card-content-04" aria-label="Slide 04, Market Research">
+              <span class="spine-number">04</span>
+              <span class="spine-title">Market Research</span>
+            </button>
+            <div class="card-content" id="card-content-04" role="region" aria-labelledby="card-heading-04" aria-hidden="true" inert>
+              <div class="document-preview">
+                <img class="document-thumbnail" src="images/document-previews/market-research.png" loading="lazy" alt="First page of the Market Research report" />
+              </div>
+              <div class="card-copy">
+                <p class="document-meta">04 · WORD DOCUMENT</p>
+                <h2 class="card-heading" id="card-heading-04" tabindex="-1">Market Research</h2>
+                <p class="document-description">A market research report on dressed-duck consumer potential in Musuan, Maramag, Bukidnon.</p>
+                <div class="document-actions">
+                  <a class="document-action document-action-primary" href="documents/market-research.pdf" target="_blank" rel="noopener noreferrer">Open PDF</a>
+                  <a class="document-action" href="documents/market-research.docx" download="market-research.docx">Download</a>
+                </div>
+              </div>
+            </div>
+          </article>
         </div>
       </section>
 
@@ -271,15 +375,19 @@
           </div>
           <div class="ingredients-block">
             <div class="ingredient-heading reveal"><p class="eyebrow">A little orbit of goodness</p><h3>What goes into<br /><em>the good stuff.</em></h3></div>
-            <div class="ingredient-orbit reveal" id="ingredient-orbit" aria-label="Ingredients and product highlights">
+            <div class="ingredient-orbit reveal" id="ingredient-orbit" role="group" aria-label="Ingredients and product highlights">
+              <div class="orbit-scale">
+                <div class="orbit-track">
+                  <span class="orbit-position" style="--orbit-x:0%;--orbit-y:-36.3%"><span class="orbit-item" tabindex="0">Fresh Malunggay Leaves</span></span>
+                  <span class="orbit-position" style="--orbit-x:28.6%;--orbit-y:-22.2%"><span class="orbit-item" tabindex="0">Milk</span></span>
+                  <span class="orbit-position" style="--orbit-x:35.2%;--orbit-y:8.8%"><span class="orbit-item" tabindex="0">Sugar</span></span>
+                  <span class="orbit-position" style="--orbit-x:14.8%;--orbit-y:33.1%"><span class="orbit-item" tabindex="0">Cream</span></span>
+                  <span class="orbit-position" style="--orbit-x:-17%;--orbit-y:32%"><span class="orbit-item" tabindex="0">Kremdensada / Evaporated Milk</span></span>
+                  <span class="orbit-position" style="--orbit-x:-35.5%;--orbit-y:6.3%"><span class="orbit-item" tabindex="0">All-Natural Flavor</span></span>
+                  <span class="orbit-position" style="--orbit-x:-26.9%;--orbit-y:-24.4%"><span class="orbit-item" tabindex="0">₱25 Affordable Price</span></span>
+                </div>
+              </div>
               <div class="orbit-center"><img src="images/945308960-1161650463454427-1959488065744489665-n-1796570329131.png" alt="" /><span>Good<br />in every<br />scoop</span></div>
-              <span class="orbit-item" style="--angle:-90deg">Fresh Malunggay Leaves</span>
-              <span class="orbit-item" style="--angle:-38deg">Milk</span>
-              <span class="orbit-item" style="--angle:14deg">Sugar</span>
-              <span class="orbit-item" style="--angle:66deg">Cream</span>
-              <span class="orbit-item" style="--angle:118deg">Kremdensada / Evaporated Milk</span>
-              <span class="orbit-item" style="--angle:170deg">All-Natural Flavor</span>
-              <span class="orbit-item" style="--angle:222deg">₱25 Affordable Price</span>
             </div>
             <div class="ingredient-grid" id="ingredient-grid" aria-label="Ingredients and product highlights"></div>
           </div>
