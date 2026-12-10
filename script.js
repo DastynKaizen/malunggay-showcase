@@ -352,12 +352,6 @@
 
   function renderSwot(swot) {
     const source = swot && typeof swot === "object" ? swot : {};
-    const textOrFallback = (value, fallback) => (
-      typeof value === "string" && value.trim() ? value.trim() : fallback
-    );
-    $("#swot-eyebrow").textContent = textOrFallback(source.eyebrow, defaultSwot.eyebrow);
-    $("#swot-title").textContent = textOrFallback(source.title, defaultSwot.title);
-    $("#swot-subtitle").textContent = textOrFallback(source.subtitle, defaultSwot.subtitle);
 
     const sourceItems = Array.isArray(source.items) ? source.items : [];
     const cards = defaultSwot.items.map((fallback, index) => {
